@@ -11,6 +11,15 @@ npm run build     # hasil statis di ./dist
 npm run preview
 ```
 
+## Deploy ke Cloudflare (Workers Builds / Pages)
+
+`wrangler.jsonc` sudah disertakan dan mengarah ke `./dist`. Pengaturan build:
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+
+Jika memakai Cloudflare Pages klasik: build command `npm run build`, output directory `dist`.
+
 ## Halaman
 
 | Rute | Isi |
