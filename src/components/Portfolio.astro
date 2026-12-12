@@ -1,0 +1,202 @@
+---
+import { works, filters } from "../data/site";
+
+interface Props {
+  /** Mode ringkas untuk beranda: 4 karya, tanpa filter, dengan tautan ke halaman penuh. */
+  preview?: boolean;
+  /** Sembunyikan judul bagian (dipakai bila halaman sudah punya judul sendiri). */
+  heading?: boolean;
+}
+const { preview = false, heading = true } = Astro.props;
+const items = preview ? works.slice(0, 4) : works;
+---
+
+<section class:list={["portfolio section", { "portfolio-preview": preview }]} id="portfolio">
+  {
+    heading && (
+      <div class="portfolio-heading">
+        <div>
+          <div class="section-label reveal">
+            <span>
+              02 / <b data-i18n="portfolioLabel">PORTOFOLIO</b>
+            </span>
+            <i />
+            <span data-i18n="selectedStories">CERITA VISUAL PILIHAN</span>
+          </div>
+          <h2 class="display-title reveal" data-i18n="portfolioTitle">
+            Dunia yang terlihat<br /><em>melalui lensa.</em>
+          </h2>
+        </div>
+        <p class="body-copy reveal" data-i18n="portfolioIntro">
+          Potret, lanskap, arsitektur, dan momen jalanan. Setiap bingkai adalah latihan untuk memperhatikan cahaya, ruang, dan gestur.
+        </p>
+      </div>
+    )
+  }
+
+  {
+    !preview && (
+      <div class="portfolio-toolbar reveal">
+        <div class="filter-tabs" role="tablist" aria-label="Filter portofolio">
+          {filters.map((f, i) => (
+            <button
+              class:list={[{ active: i === 0 }]}
+              type="button"
+              data-filter={f.value}
+              role="tab"
+              aria-selected={i === 0 ? "true" : "false"}
+              data-i18n={f.key}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <span class="result-count">
+          <b id="portfolioCount">{String(works.length).padStart(2, "0")}</b>
+          <span data-i18n="works">karya</span>
+        </span>
+      </div>
+    )
+  }
+
+  <div class="portfolio-grid" id="portfolioGrid">
+    {
+      items.map((w, i) => (
+        <button
+          class={`work-card ${w.cls} tilt`}
+          type="button"
+          data-category={w.cat}
+          data-full={w.full}
+          data-caption={w.caption}
+        >
+          <img src={w.thumb} alt={w.alt} loading="lazy" />
+          <span class="work-meta">
+            <small>
+              {String(i + 1).padStart(2, "0")} · <b data-i18n={w.catKey}>{w.catLabel}</b>
+            </small>
+            <strong>{w.title}</strong>
+            <i>↗</i>
+          </span>
+        </button>
+      ))
+    }
+  </div>
+
+  {
+    preview ? (
+      <div class="section-more reveal">
+        <a class="text-link" href="/portfolio">
+          <span data-i18n="viewAllWork">Lihat semua karya</span>
+          <b>↗</b>
+        </a>
+      </div>
+    ) : (
+      <p class="fine-print reveal" data-i18n="imageNote">
+        Gambar portofolio saat ini adalah referensi visual. Ganti dengan karya asli Enche Tjin sebelum publikasi.
+      </p>
+    )
+  }
+</section>
+
+<dialog class="lightbox" id="portfolioLightbox" aria-label="Pratinjau karya">
+  <button type="button" class="dialog-close" data-close-lightbox aria-label="Tutup">×</button>
+  <button type="button" class="lightbox-nav lightbox-prev" data-lightbox-nav="-1" aria-label="Karya sebelumnya">←</button>
+  <figure>
+    <img id="lightboxImage" alt="" />
+    <figcaption id="lightboxCaption"></figcaption>
+  </figure>
+  <button type="button" class="lightbox-nav lightbox-next" data-lightbox-nav="1" aria-label="Karya berikutnya">→</button>
+</dialog>
+
+<script>
+  import { gsap } from "gsap";
+  import { $, $$, reducedMotion } from "../scripts/env";
+
+  const cards = $$<HTMLButtonElement>(".work-card");
+  const filterButtons = $$<HTMLButtonElement>("[data-filter]");
+  const count = $("#portfolioCount");
+  const lightbox = $<HTMLDialogElement>("#portfolioLightbox");
+  const image = $<HTMLImageElement>("#lightboxImage");
+  const caption = $("#lightboxCaption");
+
+  let filter = "all";
+  let active = 0;
+  let trigger: Element | null = null;
+
+  function updatePortfolio() {
+    let visible = 0;
+    cards.forEach((card) => {
+      const match = filter === "all" || card.dataset.category === filter;
+      card.classList.toggle("is-hidden", !match);
+      if (match) visible += 1;
+    });
+    if (count) count.textContent = String(visible).padStart(2, "0");
+    filterButtons.forEach((button) => {
+      const on = button.dataset.filter === filter;
+      button.classList.toggle("active", on);
+      button.setAttribute("aria-selected", String(on));
+    });
+    if (!reducedMotion) {
+      gsap.fromTo(
+        cards.filter((c) => !c.classList.contains("is-hidden")),
+        { opacity: 0, y: 18, scale: 0.985 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.55, stagger: 0.045, ease: "power3.out" }
+      );
+    }
+  }
+
+  filterButtons.forEach((button) =>
+    button.addEventListener("click", () => {
+      filter = button.dataset.filter || "all";
+      updatePortfolio();
+    })
+  );
+
+  function show(index: number) {
+    const card = cards[index];
+    if (!card || !image || !caption) return;
+    image.src = card.dataset.full || card.querySelector("img")?.src || "";
+    image.alt = card.querySelector("img")?.alt || "";
+    caption.textContent = card.dataset.caption || "";
+  }
+
+  function open(index: number, from: Element) {
+    if (!lightbox) return;
+    active = index;
+    trigger = from;
+    show(index);
+    document.body.classList.add("dialog-open");
+    if (typeof lightbox.showModal === "function") lightbox.showModal();
+    else lightbox.setAttribute("open", "");
+    $<HTMLElement>("[data-close-lightbox]", lightbox)?.focus();
+  }
+
+  const close = () => lightbox?.close?.();
+
+  // Navigasi hanya di antara karya yang sedang terlihat (hormati filter)
+  function move(direction: number) {
+    const visible = cards.filter((c) => !c.classList.contains("is-hidden"));
+    if (!visible.length) return;
+    const pos = Math.max(0, visible.indexOf(cards[active]));
+    const next = visible[(pos + direction + visible.length) % visible.length];
+    active = cards.indexOf(next);
+    show(active);
+  }
+
+  cards.forEach((card, index) => card.addEventListener("click", () => open(index, card)));
+  lightbox?.addEventListener("click", (e) => {
+    if (e.target === lightbox) close();
+  });
+  lightbox?.addEventListener("close", () => {
+    document.body.classList.remove("dialog-open");
+    (trigger as HTMLElement | null)?.focus?.();
+  });
+  $("[data-close-lightbox]")?.addEventListener("click", close);
+  $$("[data-lightbox-nav]").forEach((b) =>
+    b.addEventListener("click", () => move(Number(b.dataset.lightboxNav)))
+  );
+  lightbox?.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowLeft") move(-1);
+    if (e.key === "ArrowRight") move(1);
+  });
+</script>

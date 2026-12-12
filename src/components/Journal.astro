@@ -1,0 +1,146 @@
+---
+import { journalCards, journalFilters } from "../data/site";
+interface Props {
+  /** Beranda: tanpa filter/pencarian, dengan tautan ke halaman jurnal. */
+  preview?: boolean;
+}
+const { preview = false } = Astro.props;
+---
+
+<section class="journal section" id="journal">
+  <div class="journal-heading">
+    <div>
+      <div class="section-label reveal">
+        <span>05 / <b data-i18n="journalLabel">JURNAL</b></span><i />
+        <span data-i18n="journalLabelRight">CATATAN TENTANG MELIHAT</span>
+      </div>
+      <h2 class="display-title reveal" data-i18n="journalTitle">
+        Pemikiran di balik<br /><em>lensa.</em>
+      </h2>
+    </div>
+    <p class="body-copy reveal" data-i18n="journalIntro">
+      Catatan singkat tentang cahaya, peralatan, komposisi, dan kebiasaan melihat.
+    </p>
+  </div>
+
+  {
+    !preview && (
+      <div class="journal-tools reveal">
+        <div class="filter-tabs" role="tablist" aria-label="Filter jurnal">
+          {journalFilters.map((f, i) => (
+            <button
+              class:list={[{ active: i === 0 }]}
+              type="button"
+              data-journal-filter={f.value}
+              role="tab"
+              aria-selected={i === 0 ? "true" : "false"}
+              data-i18n={f.key}
+            >
+              {f.label}
+            </button>
+          ))}
+        </div>
+        <label class="search-field">
+          <span class="sr-only" data-i18n="searchArticles">Cari artikel</span>
+          <input type="search" id="journalSearch" placeholder="Cari catatan..." data-i18n-placeholder="searchPlaceholder" />
+          <b>⌕</b>
+        </label>
+      </div>
+    )
+  }
+
+  <div class="journal-grid" id="journalGrid">
+    {
+      journalCards.map((c, i) => (
+        <article
+          class:list={["article-card reveal", c.featured ? "article-featured" : "article-small"]}
+          data-journal-category={c.cat}
+        >
+          <a class="article-visual" href={`/journal/${c.slug}`} aria-label={`Baca artikel ${c.aria}`}>
+            <img src={c.img} alt={c.alt} loading="lazy" />
+            <span>{String(i + 1).padStart(2, "0")}</span>
+          </a>
+          <div class="article-body">
+            <span class="article-kicker">
+              <b data-i18n={c.catKey}>{c.catLabel}</b> · {c.minutes} <span data-i18n="minuteRead">menit baca</span>
+            </span>
+            <h3 data-i18n={c.titleKey}>{c.title}</h3>
+            <p data-i18n={c.exKey}>{c.excerpt}</p>
+            <a class="text-link article-open" href={`/journal/${c.slug}`}>
+              <span data-i18n="readArticle">Baca catatan</span><b>↗</b>
+            </a>
+          </div>
+        </article>
+      ))
+    }
+  </div>
+
+  {
+    !preview && (
+      <div class="journal-empty" id="journalEmpty" hidden>
+        <span>∅</span>
+        <p data-i18n="noArticles">Tidak ada catatan yang cocok.</p>
+        <button type="button" class="text-link" id="resetJournal">
+          <span data-i18n="resetFilters">Atur ulang filter</span><b>↻</b>
+        </button>
+      </div>
+    )
+  }
+
+  {
+    preview ? (
+      <div class="section-more reveal">
+        <a class="text-link" href="/journal">
+          <span data-i18n="viewJournal">Buka jurnal</span><b>↗</b>
+        </a>
+      </div>
+    ) : (
+      <p class="fine-print reveal" data-i18n="journalNote">
+        Tiga catatan ini adalah contoh editorial. Ganti dengan artikel asli dan tautan sumber sebelum publikasi.
+      </p>
+    )
+  }
+</section>
+
+<script>
+  import { $, $$ } from "../scripts/env";
+
+  const cards = $$("[data-journal-category]");
+  const buttons = $$<HTMLButtonElement>("[data-journal-filter]");
+  const search = $<HTMLInputElement>("#journalSearch");
+  const empty = $("#journalEmpty");
+  let filter = "all";
+
+  function update() {
+    const query = (search?.value || "").trim().toLowerCase();
+    let visible = 0;
+    cards.forEach((card) => {
+      const okCategory = filter === "all" || card.dataset.journalCategory === filter;
+      const okSearch = !query || (card.textContent || "").toLowerCase().includes(query);
+      const show = okCategory && okSearch;
+      card.classList.toggle("is-hidden", !show);
+      if (show) visible += 1;
+    });
+    empty?.toggleAttribute("hidden", visible > 0);
+    buttons.forEach((b) => {
+      const on = b.dataset.journalFilter === filter;
+      b.classList.toggle("active", on);
+      b.setAttribute("aria-selected", String(on));
+    });
+  }
+
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      filter = b.dataset.journalFilter || "all";
+      update();
+    })
+  );
+  search?.addEventListener("input", update);
+  $("#resetJournal")?.addEventListener("click", () => {
+    filter = "all";
+    if (search) search.value = "";
+    update();
+  });
+  // Teks kartu berubah saat bahasa berganti — saring ulang agar pencarian tetap akurat.
+  document.addEventListener("languagechange", update);
+</script>

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "decisive-light",
+    "image": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1500&q=86",
+    "category": {
+      "id": "Filosofi Fotografi",
+      "en": "Photography Philosophy"
+    },
+    "readTime": {
+      "id": "5 menit baca",
+      "en": "5 min read"
+    },
+    "title": {
+      "id": "Belajar menunggu cahaya yang tepat",
+      "en": "Learning to Wait for the Decisive Light"
+    },
+    "standfirst": {
+      "id": "Mengapa melambat dengan satu lensa fix dapat mempertajam kemampuan mengamati dibanding membawa tas penuh peralatan.",
+      "en": "Why slowing down with one prime lens can sharpen observation more than carrying a bag full of gear."
+    },
+    "paragraphs": {
+      "id": [
+        "Fotografi dimulai jauh sebelum tombol rana ditekan. Saat tiba di lokasi, dorongan pertama sering kali adalah langsung memotret. Namun foto yang paling kuat lahir ketika kita berhenti sejenak untuk memperhatikan bagaimana cahaya bergerak di permukaan objek.",
+        "Dengan membatasi diri pada satu panjang fokal, langkah kaki menjadi pengganti zoom. Kita mulai mengantisipasi jarak, kompresi perspektif, dan pemisahan latar secara intuitif. Batasan kecil ini justru membuat keputusan visual lebih jernih.",
+        "Saat meninjau hasil pemotretan, tanyakan bukan hanya apakah foto sudah tajam atau tepat eksposur, tetapi apakah cahaya pada momen itu mampu membawa rasa yang kita alami di lokasi. Kesabaran adalah bagian dari proses kreatif."
+      ],
+      "en": [
+        "Photography begins long before the shutter is pressed. When we arrive at a location, the first impulse is often to start shooting immediately. Yet the strongest photographs emerge when we pause long enough to notice how light moves across a surface.",
+        "By limiting yourself to one focal length, your feet become the zoom. You begin to anticipate distance, perspective compression, and background separation intuitively. A small constraint can make every visual decision clearer.",
+        "When reviewing the frames afterward, ask not only whether the image is sharp or properly exposed, but whether the light carried the feeling you experienced while standing there. Patience is part of the creative process."
+      ]
+    }
+  },
+  {
+    "id": "focal-lengths",
+    "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1500&q=86",
+    "category": {
+      "id": "Kamera & Lensa",
+      "en": "Camera & Lenses"
+    },
+    "readTime": {
+      "id": "4 menit baca",
+      "en": "4 min read"
+    },
+    "title": {
+      "id": "Memilih panjang focal untuk bercerita",
+      "en": "Choosing Focal Lengths for Visual Storytelling"
+    },
+    "standfirst": {
+      "id": "Memahami bagaimana perspektif 35mm dan 50mm membentuk kedekatan ruang dalam fotografi dokumenter.",
+      "en": "Understanding how 35mm and 50mm perspectives shape spatial intimacy in documentary photography."
+    },
+    "paragraphs": {
+      "id": [
+        "Setiap panjang fokal membawa hubungan tersendiri antara fotografer, subjek, dan ruang di sekitarnya. Memilih antara 35mm dan 50mm bukan sekadar pertanyaan teknis; ia adalah keputusan naratif tentang seberapa dekat kita ingin berada di dalam cerita.",
+        "Pada 35mm, gestur subjek tetap terhubung dengan lingkungannya. Arsitektur, cuaca, dan detail di tepi bingkai memiliki ruang untuk berdialog dengan subjek utama. Lensa ini sering terasa tepat ketika konteks adalah bagian penting dari cerita.",
+        "Beralih ke 50mm menyempitkan perhatian secara halus. Perspektifnya mendekati cara mata memusatkan perhatian tanpa memadatkan ruang sekuat telefoto. Cocok untuk memisahkan subjek dari latar secara alami.",
+        "Pilih lensa setelah mengetahui cerita yang ingin dibawa. Peralatan yang tepat adalah peralatan yang membantu Anda lebih dekat dengan niat visual, bukan yang membuat prosesnya terasa lebih rumit."
+      ],
+      "en": [
+        "Every focal length carries a distinct relationship between the photographer, the subject, and the surrounding room. Choosing between 35mm and 50mm is not only a technical question; it is a narrative decision about how close you want to stand inside the story.",
+        "At 35mm, the subject's gesture stays connected to the environment. Architecture, weather, and details near the edge of the frame have room to converse with the main subject. This lens often feels right when context is essential to the story.",
+        "Moving to 50mm gently narrows attention. Its perspective resembles the way our eyes concentrate on a subject without compressing space as aggressively as a telephoto lens. It is useful for separating the subject from the background naturally.",
+        "Choose the lens after you understand the story you want to carry. The right equipment helps you move closer to your visual intention, not further away from it."
+      ]
+    }
+  },
+  {
+    "id": "negative-space",
+    "image": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1500&q=86",
+    "category": {
+      "id": "Komposisi",
+      "en": "Composition"
+    },
+    "readTime": {
+      "id": "6 menit baca",
+      "en": "6 min read"
+    },
+    "title": {
+      "id": "Ruang kosong sebagai jangkar emosi",
+      "en": "Negative Space as an Emotional Anchor"
+    },
+    "standfirst": {
+      "id": "Menggunakan bayangan dan garis arsitektur untuk menuntun perhatian menuju subjek.",
+      "en": "Using shadow and architectural lines to guide attention toward the subject."
+    },
+    "paragraphs": {
+      "id": [
+        "Fotografer pemula sering memenuhi seluruh sudut jendela bidik dengan detail karena khawatir area kosong terlihat hampa. Padahal dalam fotografi editorial yang matang, ruang kosonglah yang memberi subjek ruang untuk bernapas.",
+        "Bayangan pekat pada dinding beton atau langit tenang di atas punggung bukit menyederhanakan keramaian visual. Mata kemudian dituntun secara perlahan menuju satu gestur atau garis yang diterpa cahaya.",
+        "Sebelum menekan rana, coba kurangi satu elemen. Sering kali, bergeser setengah meter ke kiri sudah cukup untuk menghilangkan pantulan yang mengganggu dan menyeimbangkan keseluruhan foto.",
+        "Ruang kosong bukan kekosongan. Ia adalah jeda yang memberi perhatian pada subjek dan membuat cerita terasa lebih lapang."
+      ],
+      "en": [
+        "Beginners often fill every corner of the viewfinder with detail because empty areas can feel unfinished. In thoughtful editorial photography, however, negative space is what gives the subject room to breathe.",
+        "Deep shadow across a concrete wall or quiet sky above a ridgeline simplifies visual noise. The eye is then guided unhurriedly toward a single gesture or an edge touched by light.",
+        "Before pressing the shutter, try subtracting one element. Often, stepping half a meter to the left is enough to remove a distracting highlight and balance the entire photograph.",
+        "Negative space is not emptiness. It is a pause that gives attention to the subject and makes the story feel more open."
+      ]
+    }
+  }
+]

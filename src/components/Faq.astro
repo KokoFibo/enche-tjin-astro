@@ -1,0 +1,22 @@
+---
+import { faqs } from "../data/site";
+---
+
+<section class="education section faq-section">
+  <div class="faq" id="faq">
+    <div class="faq-intro reveal">
+      <span class="eyebrow" data-i18n="faqLabel">SEBELUM BERGABUNG</span>
+      <h3 data-i18n="faqTitle">Pertanyaan yang sering muncul.</h3>
+    </div>
+    <div class="faq-list reveal">
+      {
+        faqs.map((f) => (
+          <details open={f.open}>
+            <summary data-i18n={f.qKey}>{f.q}</summary>
+            <p data-i18n={f.aKey}>{f.a}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

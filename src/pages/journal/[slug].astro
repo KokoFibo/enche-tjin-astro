@@ -1,0 +1,118 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import CtaBand from "../../components/CtaBand.astro";
+import articles from "../../data/articles.json";
+
+export function getStaticPaths() {
+  return articles.map((article, index) => ({
+    params: { slug: article.id },
+    props: {
+      article,
+      prev: articles[index - 1],
+      next: articles[index + 1],
+    },
+  }));
+}
+
+const { article, prev, next } = Astro.props;
+type Bi = { id: string; en: string };
+const langs = ["id", "en"] as const;
+---
+
+<Layout
+  titleId={`${article.title.id} — Enche Tjin`}
+  titleEn={`${article.title.en} — Enche Tjin`}
+  descId={article.standfirst.id}
+  descEn={article.standfirst.en}
+  ogImage={article.image}
+  type="article"
+>
+  <article class="article-page">
+    <div class="article-page-bar">
+      <a href="/journal" class="article-back">
+        ← <span data-i18n="backToJournal">Kembali ke jurnal</span>
+      </a>
+      {
+        langs.map((l) => (
+          <span class="article-read-time" data-lang-block={l} hidden={l !== "id"}>
+            {article.readTime[l]}
+          </span>
+        ))
+      }
+    </div>
+
+    <div class="article-reader">
+      <header>
+        {
+          langs.map((l) => (
+            <span class="article-kicker" data-lang-block={l} hidden={l !== "id"}>
+              {article.category[l]}
+            </span>
+          ))
+        }
+        {
+          langs.map((l) => (
+            <h1 data-lang-block={l} hidden={l !== "id"}>
+              {article.title[l]}
+            </h1>
+          ))
+        }
+        {
+          langs.map((l) => (
+            <p data-lang-block={l} hidden={l !== "id"}>
+              {article.standfirst[l]}
+            </p>
+          ))
+        }
+        <div class="article-byline">
+          <span>ENCHE TJIN</span><i></i><span data-i18n="sampleEssay">ESAI CONTOH</span>
+        </div>
+      </header>
+
+      <div class="article-cover">
+        <img src={article.image} alt={article.title.id} />
+      </div>
+
+      {
+        langs.map((l) => (
+          <div class="article-copy" data-lang-block={l} hidden={l !== "id"}>
+            {(article.paragraphs[l] as string[]).map((p) => (
+              <p>{p}</p>
+            ))}
+          </div>
+        ))
+      }
+
+      <nav class="article-pager" aria-label="Navigasi artikel">
+        {
+          prev ? (
+            <a href={`/journal/${prev.id}`} class="pager-prev">
+              <small>← <span data-i18n="prevNote">Catatan sebelumnya</span></small>
+              {langs.map((l) => (
+                <strong data-lang-block={l} hidden={l !== "id"}>{(prev.title as Bi)[l]}</strong>
+              ))}
+            </a>
+          ) : (
+            <span />
+          )
+        }
+        {
+          next ? (
+            <a href={`/journal/${next.id}`} class="pager-next">
+              <small><span data-i18n="nextNote">Catatan berikutnya</span> →</small>
+              {langs.map((l) => (
+                <strong data-lang-block={l} hidden={l !== "id"}>{(next.title as Bi)[l]}</strong>
+              ))}
+            </a>
+          ) : (
+            <a href="/journal" class="pager-next">
+              <small><span data-i18n="allNotes">Semua catatan</span> →</small>
+              <strong data-i18n="navJournal">Jurnal</strong>
+            </a>
+          )
+        }
+      </nav>
+    </div>
+  </article>
+  <CtaBand />
+</Layout>

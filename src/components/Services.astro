@@ -1,0 +1,44 @@
+---
+import { services } from "../data/site";
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
+---
+
+<section class="education section" id="education">
+  <div class="section-label reveal">
+    <span>03 / <b data-i18n="educationLabel">EDUKASI</b></span><i />
+    <span data-i18n="educationLabelRight">BELAJAR · JELAJAHI · CIPTAKAN</span>
+  </div>
+  <div class="education-heading">
+    <h2 class="display-title reveal" data-i18n="educationTitle">
+      Belajar melihat.<br /><em>Belajar berkarya.</em>
+    </h2>
+    <p class="body-copy reveal" data-i18n="educationIntro">
+      Kelas fotografi yang membahas teknik dengan jelas, tetapi tidak berhenti pada kamera. Fokusnya adalah cara mengamati, memilih, dan membangun cerita visual.
+    </p>
+  </div>
+
+  <div class="education-grid">
+    {
+      services.map((s) => (
+        <article class="service-card reveal">
+          <span class="service-number">{s.num}</span>
+          <div class="service-icon">{s.icon}</div>
+          <h3 data-i18n={s.titleKey}>{s.title}</h3>
+          <p data-i18n={s.descKey}>{s.desc}</p>
+          <a href="/contact" data-i18n={s.ctaKey}>{s.cta}</a>
+        </article>
+      ))
+    }
+  </div>
+
+  {
+    preview && (
+      <div class="section-more reveal">
+        <a class="text-link" href="/education">
+          <span data-i18n="viewEducation">Lihat semua program &amp; FAQ</span><b>↗</b>
+        </a>
+      </div>
+    )
+  }
+</section>

@@ -1,0 +1,122 @@
+<section class="contact" id="contact">
+  <div class="contact-media" data-parallax="0.08">
+    <img
+      src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1900&q=82"
+      alt=""
+      loading="lazy"
+    />
+  </div>
+  <div class="contact-overlay"></div>
+  <div class="contact-content section">
+    <div class="contact-intro">
+      <p class="eyebrow reveal" data-i18n="contactEyebrow">
+        MARI MULAI PERCAKAPAN
+      </p>
+      <h2 class="contact-title reveal" data-i18n="contactTitle">
+        Punya cerita<br /><em>untuk dilihat?</em>
+      </h2>
+      <p class="body-copy reveal" data-i18n="contactLead">
+        Untuk kelas fotografi, workshop korporat, kolaborasi visual, atau
+        sekadar berbagi ide.
+      </p>
+      <a class="contact-email reveal" href="mailto:enche.zein@gmail.com"
+        >enche.zein@gmail.com <span>↗</span></a
+      >
+      <div class="contact-socials reveal">
+        <a
+          href="https://www.instagram.com/enchetjin/"
+          target="_blank"
+          rel="noopener"
+          >Instagram ↗</a
+        >
+        <a
+          href="https://www.infofotografi.com/"
+          target="_blank"
+          rel="noopener"
+          >Infofotografi ↗</a
+        >
+        <span>Jakarta · Indonesia</span>
+      </div>
+    </div>
+
+    <form class="contact-form reveal" id="contactForm">
+      <div class="form-heading">
+        <span data-i18n="composeEmail">SUSUN PESAN</span>
+        <small data-i18n="composeNote"
+          >Form ini akan membuka aplikasi email. Pesan tidak dikirim
+          otomatis.</small
+        >
+      </div>
+      <div class="form-row">
+        <label
+          ><span data-i18n="yourName">Nama</span
+          ><input
+            name="name"
+            autocomplete="name"
+            required
+            placeholder="Nama lengkap"
+        /></label>
+        <label
+          ><span>Email</span
+          ><input
+            name="email"
+            type="email"
+            autocomplete="email"
+            required
+            placeholder="nama@email.com"
+        /></label>
+      </div>
+      <label
+        ><span data-i18n="inquiryType">Tujuan</span>
+        <select name="category">
+          <option data-i18n="workshopTitle">Workshop Fotografi</option>
+          <option data-i18n="coachingTitle">Private Coaching</option>
+          <option data-i18n="corporateTitle">Corporate Training</option>
+          <option data-i18n="tourTitle">Tur Fotografi</option>
+          <option data-i18n="collaboration">Kolaborasi</option>
+        </select>
+      </label>
+      <label
+        ><span data-i18n="message">Pesan</span
+        ><textarea
+          name="message"
+          rows="4"
+          required
+          placeholder="Ceritakan kebutuhan atau ide Anda..."
+          data-i18n-placeholder="messagePlaceholder"
+        ></textarea>
+      </label>
+      <button class="button button-gold form-submit" type="submit">
+        <span data-i18n="openEmail">Buka aplikasi email</span><b>↗</b>
+      </button>
+      <p
+        class="form-feedback"
+        id="formFeedback"
+        role="status"
+        aria-live="polite"
+      ></p>
+    </form>
+  </div>
+</section>
+
+<script>
+  import { $ } from "../scripts/env";
+  import { t } from "../scripts/i18n";
+
+  const form = $<HTMLFormElement>("#contactForm");
+  form?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const subject = `${data.get("category")} — ${data.get("name")}`;
+    const body = [
+      `${t("yourName")}: ${data.get("name")}`,
+      `Email: ${data.get("email")}`,
+      `${t("inquiryType")}: ${data.get("category")}`,
+      "",
+      String(data.get("message") || ""),
+    ].join("\n");
+    const feedback = $("#formFeedback");
+    if (feedback) feedback.textContent = t("emailReady");
+    window.location.href = `mailto:enche.zein@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

@@ -1,0 +1,71 @@
+---
+import { books } from "../data/site";
+interface Props { preview?: boolean }
+const { preview = false } = Astro.props;
+---
+
+<section class="books section" id="books">
+  <div class="section-label reveal">
+    <span>04 / <b data-i18n="booksLabel">BUKU</b></span><i />
+    <span data-i18n="booksLabelRight">PENGETAHUAN YANG DIBAGIKAN</span>
+  </div>
+  <div class="books-heading">
+    <h2 class="display-title reveal" data-i18n="booksTitle">
+      Pengetahuan yang<br /><em>layak dibagikan.</em>
+    </h2>
+    <div class="books-nav reveal">
+      <button type="button" id="booksPrev" aria-label="Buku sebelumnya">←</button>
+      <button type="button" id="booksNext" aria-label="Buku berikutnya">→</button>
+    </div>
+  </div>
+
+  <div class="book-stage reveal">
+    <div class="book-track" id="bookTrack">
+      {
+        books.map((b, i) => (
+          <article class="book-slide">
+            <div class="book tilt" data-tilt="12">
+              <div class={`book-cover ${b.cover}`}>
+                <span>ENCHE TJIN</span>
+                <h3 set:html={b.html} />
+                <small>{b.sub}</small>
+              </div>
+              <div class="book-spine" />
+            </div>
+            <p>{b.name}</p>
+            <small>
+              {String(i + 1).padStart(2, "0")} · <span data-i18n={b.key}>{b.label}</span>
+            </small>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+
+  {
+    preview ? (
+      <div class="section-more reveal">
+        <a class="text-link" href="/books">
+          <span data-i18n="viewBooks">Semua buku</span><b>↗</b>
+        </a>
+      </div>
+    ) : (
+      <p class="fine-print reveal" data-i18n="bookNote">
+        Sampul buku adalah konsep tipografi, bukan reproduksi edisi asli. Verifikasi bibliografi dan tautan pembelian sebelum publikasi.
+      </p>
+    )
+  }
+</section>
+
+<script>
+  import { $ } from "../scripts/env";
+  const track = $("#bookTrack");
+  function scrollBooks(direction: number) {
+    if (!track) return;
+    const slide = track.querySelector(".book-slide");
+    const distance = slide ? slide.getBoundingClientRect().width + 36 : 280;
+    track.scrollBy({ left: direction * distance * 1.5, behavior: "smooth" });
+  }
+  $("#booksPrev")?.addEventListener("click", () => scrollBooks(-1));
+  $("#booksNext")?.addEventListener("click", () => scrollBooks(1));
+</script>

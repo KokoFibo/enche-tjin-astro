@@ -1,0 +1,94 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+
+interface Props {
+  titleId: string;
+  titleEn: string;
+  descId?: string;
+  descEn?: string;
+  ogImage?: string;
+  preloader?: boolean;
+  type?: "website" | "article";
+}
+
+const {
+  titleId,
+  titleEn,
+  descId = "Enche Tjin — fotografer, pendidik, dan penulis. Portofolio visual, kelas fotografi, buku, serta catatan tentang seni melihat.",
+  descEn = "Enche Tjin — photographer, educator, and author. Explore his visual portfolio, photography classes, books, and notes on the art of seeing.",
+  ogImage = "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=82",
+  preloader = false,
+  type = "website",
+} = Astro.props;
+
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Enche Tjin",
+  jobTitle: ["Photographer", "Photography Educator", "Author"],
+  url: "https://www.enchetjin.com/Biodata",
+  sameAs: ["https://www.instagram.com/enchetjin/", "https://www.infofotografi.com/"],
+};
+---
+
+<!doctype html>
+<html lang="id" data-title-id={titleId} data-title-en={titleEn} data-desc-id={descId} data-desc-en={descEn}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0c0d0c" />
+    <meta name="description" content={descId} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:title" content={titleId} />
+    <meta property="og:description" content={descId} />
+    <meta property="og:type" content={type} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <title>{titleId}</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script is:inline>
+      // Preloader hanya tampil sekali per sesi.
+      try {
+        if (sessionStorage.getItem("enche_seen")) document.documentElement.classList.add("no-preloader");
+      } catch (e) {}
+    </script>
+    <noscript>
+      <style>
+        .reveal { opacity: 1 !important; transform: none !important; }
+        .preloader { display: none !important; }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    {
+      preloader && (
+        <div class="preloader" aria-hidden="true">
+          <span class="preloader-mark">ET</span>
+          <span class="preloader-line" />
+        </div>
+      )
+    }
+    <div class="cursor" aria-hidden="true"></div>
+
+    <Header />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <slot name="after" />
+
+    <script>
+      import "../scripts/main";
+    </script>
+  </body>
+</html>

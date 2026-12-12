@@ -1,0 +1,49 @@
+---
+import { nav } from "../data/site";
+
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
+---
+
+<header class="site-header" id="top">
+  <a class="brand" href="/" aria-label="Enche Tjin — Beranda">
+    <span>ENCHE TJIN</span>
+    <small>PHOTOGRAPHER · EDUCATOR · AUTHOR</small>
+  </a>
+  <nav class="main-nav" id="mainNav" aria-label="Navigasi utama">
+    {
+      nav.map((item) => (
+        <a
+          href={item.href}
+          data-nav
+          class:list={[{ active: isActive(item.href), "mobile-nav-contact": item.href === "/contact" }]}
+          aria-current={isActive(item.href) ? "page" : undefined}
+        >
+          <span>{item.num}</span>
+          <b data-i18n={item.key}>{item.label}</b>
+        </a>
+      ))
+    }
+  </nav>
+  <div class="header-actions">
+    <button class="language-switch" id="languageSwitch" type="button" aria-label="Switch to English">
+      <span class="active" data-lang-label="id">ID</span>
+      <i>/</i>
+      <span data-lang-label="en">EN</span>
+    </button>
+    <a class="header-contact" href="/contact">
+      <span data-i18n="navContact">Kontak</span>
+      <b>↗</b>
+    </a>
+    <button
+      class="menu-toggle"
+      id="menuToggle"
+      type="button"
+      aria-label="Buka menu"
+      aria-controls="mainNav"
+      aria-expanded="false"
+    >
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
