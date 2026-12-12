@@ -2136,22 +2136,29 @@ textarea {
 }
 
 .footer-designer {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35em;
   color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  text-transform: none;
+  font-size: 9px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  line-height: inherit;
+  text-transform: uppercase;
 }
 
 .footer-designer a {
-  padding-bottom: 2px;
-  border-bottom: 1px solid var(--gold);
-  color: var(--ivory-soft);
-  transition: color 0.25s, border-color 0.25s;
+  color: var(--gold-light);
+  font: inherit;
+  letter-spacing: inherit;
+  text-decoration: none;
+  text-underline-offset: 3px;
+  transition: color 0.25s;
 }
 
 .footer-designer a:hover {
-  border-color: var(--gold-light);
-  color: var(--gold-light);
+  color: var(--ivory);
+  text-decoration: underline;
 }
 
 .back-top {
@@ -3096,8 +3103,12 @@ body.js-ready .reveal {
   }
 
   .footer-designer {
-    font-size: 10px;
-    line-height: 1.5;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.35em;
+    font-size: 9px;
+    line-height: 1.65;
+    white-space: normal;
   }
 
   .footer-bottom p,
