@@ -22,17 +22,17 @@ Jika memakai Cloudflare Pages klasik: build command `npm run build`, output dire
 
 ## Halaman
 
-| Rute | Isi |
-| --- | --- |
-| `/` | Beranda: hero, ringkasan tentang, 4 karya pilihan, manifesto, program, buku, jurnal, ajakan kontak |
-| `/about` | Biodata singkat, fakta, klien, manifesto |
-| `/portfolio` | Galeri lengkap dengan filter kategori + lightbox (navigasi keyboard) |
-| `/education` | Empat program + FAQ |
-| `/books` | Carousel tujuh buku |
-| `/journal` | Daftar catatan dengan filter + pencarian |
-| `/journal/[slug]` | Halaman artikel tersendiri (menggantikan dialog lama), dengan navigasi sebelumnya/berikutnya |
-| `/contact` | Kontak + form yang membuka aplikasi email |
-| `/404` | Halaman tidak ditemukan |
+| Rute              | Isi                                                                                                |
+| ----------------- | -------------------------------------------------------------------------------------------------- |
+| `/`               | Beranda: hero, ringkasan tentang, 4 karya pilihan, manifesto, program, buku, jurnal, ajakan kontak |
+| `/about`          | Biodata singkat, fakta, klien, manifesto                                                           |
+| `/portfolio`      | Galeri lengkap dengan filter kategori + lightbox (navigasi keyboard)                               |
+| `/education`      | Empat program + FAQ                                                                                |
+| `/books`          | Carousel tujuh buku                                                                                |
+| `/journal`        | Daftar catatan dengan filter + pencarian                                                           |
+| `/journal/[slug]` | Halaman artikel tersendiri (menggantikan dialog lama), dengan navigasi sebelumnya/berikutnya       |
+| `/contact`        | Kontak + form yang membuka aplikasi email                                                          |
+| `/404`            | Halaman tidak ditemukan                                                                            |
 
 ## Struktur
 
@@ -69,3 +69,4 @@ public/assets/              foto Enche Tjin
 4. Ganti tiga esai contoh dengan tulisan asli dan tautan sumber.
 5. Verifikasi alamat email, tautan sosial, dan tautan Infofotografi.
 6. Untuk kontak produksi, gunakan layanan form tepercaya atau email domain resmi.
+   hello
