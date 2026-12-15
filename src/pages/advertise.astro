@@ -1,0 +1,61 @@
+---
+import Layout from "../layouts/Layout.astro";
+import AdBanner from "../components/AdBanner.astro";
+---
+
+<Layout title="Kerjasama Brand & Pasang Iklan — Infofotografi.com">
+  <section class="page-section container">
+    <p class="eyebrow">PARTNER BRAND & SPONSORSHIP</p>
+    <h1>Jangkau Komunitas Fotografer Aktif Indonesia</h1>
+    <p class="lead">
+      Infofotografi.com menyediakan penempatan banner iklan terkurasi dengan
+      rotasi otomatis pada halaman utama, daftar artikel blog, dan di dalam
+      halaman bacaan artikel.
+    </p>
+
+    <AdBanner slotLocation="Pratinjau Slot Sponsor Brand" />
+
+    <div class="ad-options">
+      <div class="ad-opt-card">
+        <h3>Slot Banner Beranda & Artikel</h3>
+        <p>
+          Penayangan banner responsif di posisi strategis dengan sistem rotasi
+          otomatis antar-brand sponsor dan pengaturan masa tayang terjadwal.
+        </p>
+      </div>
+      <div class="ad-opt-card">
+        <h3>Artikel Ulasan Produk & Workshop Bersama</h3>
+        <p>
+          Publikasi ulasan mendalam kamera, lensa, aksesori, maupun acara
+          peluncuran produk yang dikurasi langsung oleh tim editorial.
+        </p>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-section {
+    padding: 3.5rem 0;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: #8c7851;
+  }
+  .lead {
+    max-width: 720px;
+    margin-bottom: 2rem;
+  }
+  .ad-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+  .ad-opt-card {
+    border: 1px solid rgba(140, 120, 81, 0.35);
+    padding: 1.5rem;
+    border-radius: 4px;
+  }
+</style>

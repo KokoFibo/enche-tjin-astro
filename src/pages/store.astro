@@ -1,0 +1,129 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { DIGITAL_PRODUCTS } from "../data/platform.js";
+---
+
+<Layout title="Toko Digital: E-Book & File RAW — Infofotografi.com">
+  <section class="page-section container">
+    <p class="eyebrow">TOKO PRODUK DIGITAL</p>
+    <h1>E-Book Fotografi & File RAW Latihan</h1>
+    <p class="lead">
+      Tingkatkan pemahaman teori dan keterampilan olah digital Anda dengan buku
+      elektronik resmi dan file mentah asli karya Enche Tjin.
+    </p>
+
+    <div class="store-grid">
+      {DIGITAL_PRODUCTS.map((item) => (
+        <div class="product-card">
+          <div>
+            <span class="product-type">{item.type}</span>
+            <h2>{item.title}</h2>
+            <p class="product-format">Format: {item.format}</p>
+            <p>{item.description}</p>
+          </div>
+          <div class="product-footer">
+            <span class="product-price">{item.price}</span>
+            <button
+              type="button"
+              class="btn-primary buy-product-btn"
+              data-title={item.title}
+              data-price={item.price}
+              data-file={item.fileSample}
+            >
+              Beli & Unduh
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div id="download-panel" class="download-panel" style="display: none;">
+      <h3>Simulasi Pesanan Berhasil & Akses Unduhan</h3>
+      <p id="order-summary"></p>
+      <a id="download-link-btn" href="#unduh-simulasi" class="btn-outline">
+        ⬇ Unduh File Digital Sekarang
+      </a>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-section {
+    padding: 3.5rem 0;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: #8c7851;
+  }
+  .lead {
+    max-width: 720px;
+    margin-bottom: 2.5rem;
+  }
+  .store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.75rem;
+  }
+  .product-card {
+    border: 1px solid rgba(140, 120, 81, 0.35);
+    padding: 1.75rem;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .product-type {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    color: #8c7851;
+    text-transform: uppercase;
+  }
+  .product-format {
+    font-size: 0.82rem;
+    opacity: 0.75;
+    margin-bottom: 0.75rem;
+  }
+  .product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(140, 120, 81, 0.2);
+  }
+  .product-price {
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  .download-panel {
+    margin-top: 2.5rem;
+    padding: 1.75rem;
+    border: 1px solid #2e7d32;
+    background: rgba(46, 125, 50, 0.08);
+    border-radius: 4px;
+  }
+</style>
+
+<script>
+  const panel = document.getElementById("download-panel");
+  const summary = document.getElementById("order-summary");
+  const dlBtn = document.getElementById("download-link-btn");
+
+  document.querySelectorAll(".buy-product-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      summary.textContent = `Pembayaran terkonfirmasi untuk "${btn.dataset.title}" (${btn.dataset.price}). Tautan unduhan aktif siap digunakan: ${btn.dataset.file}`;
+      dlBtn.textContent = `⬇ Unduh ${btn.dataset.file}`;
+      panel.style.display = "block";
+      panel.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  dlBtn?.addEventListener("click", (e) => {
+    e.preventDefault();
+    alert(
+      "Simulasi unduhan file digital dimulai. Pada sistem produksi, file dikirim melalui tautan terenkripsi berbatas waktu.",
+    );
+  });
+</script>

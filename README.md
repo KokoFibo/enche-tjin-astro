@@ -69,4 +69,3 @@ public/assets/              foto Enche Tjin
 4. Ganti tiga esai contoh dengan tulisan asli dan tautan sumber.
 5. Verifikasi alamat email, tautan sosial, dan tautan Infofotografi.
 6. Untuk kontak produksi, gunakan layanan form tepercaya atau email domain resmi.
-   hello

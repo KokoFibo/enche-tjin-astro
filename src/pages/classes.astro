@@ -1,0 +1,172 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { PRIVATE_CLASSES } from "../data/platform.js";
+---
+
+<Layout title="Kelas Fotografi Privat — Infofotografi.com">
+  <section class="page-section container">
+    <p class="eyebrow">KELAS & MENTORING PRIVAT</p>
+    <h1>Jadwal Kelas Fotografi & Pendaftaran Peserta</h1>
+    <p class="lead">
+      Belajar langsung dalam kelompok kecil agar setiap peserta mendapatkan
+      perhatian dan evaluasi teknis secara maksimal.
+    </p>
+
+    <div class="class-list">
+      {PRIVATE_CLASSES.map((cls) => (
+        <div class="class-card">
+          <div class="class-info">
+            <span class="level-tag">
+              {cls.level} • Sisa Kuota: {cls.quotaLeft} dari {cls.quotaTotal}{" "}
+              kursi
+            </span>
+            <h2>{cls.title}</h2>
+            <p class="meta">
+              <strong>Jadwal:</strong> {cls.schedule}
+            </p>
+            <p class="meta">
+              <strong>Lokasi:</strong> {cls.location}
+            </p>
+            <p>{cls.summary}</p>
+          </div>
+          <div class="class-action">
+            <span class="class-price">{cls.price}</span>
+            <button
+              type="button"
+              class="btn-primary book-class-btn"
+              data-class-title={cls.title}
+            >
+              Daftar Kelas Ini
+            </button>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div id="booking-box" class="booking-box" style="display: none;">
+      <h3 id="booking-heading">Formulir Pendaftaran Kelas</h3>
+      <form id="booking-form" class="booking-form">
+        <input
+          type="text"
+          id="participant-name"
+          placeholder="Nama Lengkap Peserta"
+          required
+        />
+        <input
+          type="tel"
+          id="participant-wa"
+          placeholder="Nomor WhatsApp Aktif"
+          required
+        />
+        <input
+          type="text"
+          id="participant-gear"
+          placeholder="Kamera & Lensa yang Digunakan (Opsional)"
+        />
+        <button type="submit" class="btn-primary">
+          Konfirmasi Booking Kelas
+        </button>
+      </form>
+      <p id="booking-result" class="booking-result"></p>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .page-section {
+    padding: 3.5rem 0;
+  }
+  .eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    color: #8c7851;
+  }
+  .lead {
+    max-width: 720px;
+    margin-bottom: 2.5rem;
+  }
+  .class-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  .class-card {
+    border: 1px solid rgba(140, 120, 81, 0.35);
+    padding: 1.75rem;
+    border-radius: 4px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  .class-info {
+    max-width: 650px;
+  }
+  .level-tag {
+    font-size: 0.75rem;
+    color: #8c7851;
+    font-weight: 700;
+  }
+  .meta {
+    font-size: 0.9rem;
+    margin: 0.25rem 0;
+  }
+  .class-action {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.75rem;
+  }
+  .class-price {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .booking-box {
+    margin-top: 2.5rem;
+    padding: 2rem;
+    border: 1px solid #b79a72;
+    border-radius: 4px;
+    max-width: 560px;
+  }
+  .booking-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 1rem;
+  }
+  .booking-form input {
+    padding: 0.7rem;
+    border: 1px solid rgba(140, 120, 81, 0.45);
+    border-radius: 3px;
+  }
+  .booking-result {
+    margin-top: 0.85rem;
+    font-weight: 600;
+    color: #2e7d32;
+  }
+</style>
+
+<script>
+  let selectedClass = "";
+  const box = document.getElementById("booking-box");
+  const heading = document.getElementById("booking-heading");
+  const result = document.getElementById("booking-result");
+
+  document.querySelectorAll(".book-class-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      selectedClass = btn.dataset.classTitle;
+      heading.textContent = `Pendaftaran: ${selectedClass}`;
+      result.textContent = "";
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth" });
+    });
+  });
+
+  document.getElementById("booking-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const name = document.getElementById("participant-name").value;
+    result.textContent = `Terima kasih, ${name}. Data pendaftaran untuk "${selectedClass}" telah tercatat di Dashboard Admin.`;
+    e.target.reset();
+  });
+</script>
