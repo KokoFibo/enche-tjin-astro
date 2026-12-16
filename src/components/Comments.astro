@@ -1,0 +1,71 @@
+---
+import Bi from "./Bi.astro";
+interface Props { slug: string; title: string }
+const { slug, title } = Astro.props;
+---
+<section class="comments" id="komentar" data-comments data-slug={slug} data-title={title}>
+  <div class="comments-head">
+    <h2><Bi id="Komentar" en="Comments" /> <small data-comment-count></small></h2>
+    <p class="comments-note"><Bi id="Komentar disaring otomatis. Yang terindikasi spam atau promosi judi online ditahan untuk ditinjau moderator." en="Comments are filtered automatically. Anything that looks like spam or online gambling promotion is held for a moderator." /></p>
+  </div>
+  <div class="comment-list" data-comment-list></div>
+  <form class="contact-form comment-form" data-comment-form novalidate>
+    <label><span><Bi id="Nama" en="Name" /></span><input name="name" required autocomplete="name" maxlength="60" /></label>
+    <label><span><Bi id="Komentar" en="Comment" /></span><textarea name="text" rows="4" required maxlength="800"></textarea></label>
+    <button class="button button-gold form-submit" type="submit"><span><Bi id="Kirim komentar" en="Post comment" /></span><b>↗</b></button>
+    <p class="form-feedback" role="status" aria-live="polite" data-comment-status></p>
+  </form>
+</section>
+
+<script>
+  import { $, $$ } from "../scripts/env";
+  import { L, esc, comments, save, uid, checkSpam, fmtDate, getSession } from "../scripts/demo";
+
+  const root = $("[data-comments]");
+  if (root) {
+    const slug = root.dataset.slug || "";
+    const title = root.dataset.title || "";
+    const list = $("[data-comment-list]", root)!;
+    const form = $<HTMLFormElement>("[data-comment-form]", root)!;
+    const status = $("[data-comment-status]", root)!;
+    const count = $("[data-comment-count]", root)!;
+    // Id komentar milik perangkat ini, agar komentar yang ditahan tetap terlihat oleh penulisnya.
+    const mine = () => { try { return JSON.parse(localStorage.getItem("ifo:mycomments") || "[]") as string[]; } catch { return []; } };
+
+    const render = () => {
+      const all = comments().filter((c) => c.slug === slug);
+      const shown = all.filter((c) => c.status === "approved" || mine().includes(c.id));
+      count.textContent = `(${all.filter((c) => c.status === "approved").length})`;
+      list.innerHTML = shown.length
+        ? shown.sort((a, b) => +new Date(a.date) - +new Date(b.date)).map((c) => `
+          <article class="comment${c.status !== "approved" ? " held" : ""}">
+            <header><strong>${esc(c.name)}</strong><time>${fmtDate(c.date)}</time></header>
+            <p>${esc(c.text)}</p>
+            ${c.status !== "approved" ? `<small>${L("Menunggu tinjauan moderator. Hanya terlihat oleh Anda.", "Awaiting moderator review. Only visible to you.")}</small>` : ""}
+          </article>`).join("")
+        : `<p class="comment-empty">${L("Belum ada komentar. Jadilah yang pertama.", "No comments yet. Be the first.")}</p>`;
+    };
+
+    const s = getSession();
+    if (s) (form.elements.namedItem("name") as HTMLInputElement).value = s.name;
+
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = (form.elements.namedItem("name") as HTMLInputElement).value.trim();
+      const text = (form.elements.namedItem("text") as HTMLTextAreaElement).value.trim();
+      if (!name || !text) { status.textContent = L("Nama dan komentar wajib diisi.", "Name and comment are required."); return; }
+      const r = checkSpam(`${name} ${text}`);
+      const flagged = r.spam || r.score >= 25;
+      const c = { id: uid("c"), slug, articleTitle: title, name, text, date: new Date().toISOString(), status: (r.spam ? "spam" : flagged ? "pending" : "approved") as "spam" | "pending" | "approved", score: r.score, reasons: r.reasons };
+      save("comments", [...comments(), c]);
+      if (flagged) { try { localStorage.setItem("ifo:mycomments", JSON.stringify([...mine(), c.id])); } catch {} }
+      (form.elements.namedItem("text") as HTMLTextAreaElement).value = "";
+      status.textContent = flagged
+        ? L("Komentar Anda ditahan untuk ditinjau moderator sebelum tampil.", "Your comment is held for moderator review before it appears.")
+        : L("Komentar terkirim.", "Comment posted.");
+      render();
+    });
+    document.addEventListener("languagechange", render);
+    render();
+  }
+</script>

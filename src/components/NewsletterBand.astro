@@ -1,0 +1,22 @@
+---
+import Bi from "./Bi.astro";
+interface Props { source?: string }
+const { source = "Beranda" } = Astro.props;
+---
+<section class="newsletter section" aria-labelledby="nl-title">
+  <div class="newsletter-inner">
+    <div>
+      <p class="eyebrow reveal"><Bi id="Mailing list · Tier 1 gratis" en="Mailing list · Free Tier 1" /></p>
+      <h2 class="newsletter-title reveal" id="nl-title"><Bi id="Dapat email setiap ada <em>tulisan baru.</em>" en="Get an email whenever there is <em>something new.</em>" /></h2>
+    </div>
+    <form class="newsletter-form reveal" data-newsletter data-source={source} novalidate>
+      <label>
+        <span class="sr-only"><Bi id="Alamat email" en="Email address" /></span>
+        <input type="email" name="email" required autocomplete="email" placeholder="nama@email.com" />
+      </label>
+      <button class="button button-gold" type="submit"><span><Bi id="Berlangganan" en="Subscribe" /></span><b>↗</b></button>
+      <p class="newsletter-note"><Bi id="Gratis dan bisa berhenti kapan saja. Ingin akses ke konten khusus?" en="Free, and you can stop anytime. Want access to exclusive content?" /> <a class="inline-link" href="/membership"><Bi id="Lihat paket" en="See plans" /></a></p>
+      <p class="form-feedback" role="status" aria-live="polite" data-newsletter-status></p>
+    </form>
+  </div>
+</section>

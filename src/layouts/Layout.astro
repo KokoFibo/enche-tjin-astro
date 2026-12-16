@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import "../styles/platform.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
@@ -11,26 +12,32 @@ interface Props {
   ogImage?: string;
   preloader?: boolean;
   type?: "website" | "article";
+  noindex?: boolean;
 }
 
 const {
   titleId,
   titleEn,
-  descId = "Enche Tjin — fotografer, pendidik, dan penulis. Portofolio visual, kelas fotografi, buku, serta catatan tentang seni melihat.",
-  descEn = "Enche Tjin — photographer, educator, and author. Explore his visual portfolio, photography classes, books, and notes on the art of seeing.",
+  descId = "Infofotografi.com — platform belajar fotografi yang didirikan Enche Tjin. Artikel, kelas fotografi, buku, produk digital, dan membership untuk belajar seni melihat.",
+  descEn = "Infofotografi.com — a photography learning platform founded by Enche Tjin. Articles, photography classes, books, digital products, and membership for learning the art of seeing.",
   ogImage = "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1200&q=82",
   preloader = false,
   type = "website",
+  noindex = false,
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: "Enche Tjin",
-  jobTitle: ["Photographer", "Photography Educator", "Author"],
-  url: "https://www.enchetjin.com/Biodata",
-  sameAs: ["https://www.instagram.com/enchetjin/", "https://www.infofotografi.com/"],
+  "@type": "Organization",
+  name: "Infofotografi",
+  url: "https://www.infofotografi.com/",
+  founder: {
+    "@type": "Person",
+    name: "Enche Tjin",
+    jobTitle: ["Photographer", "Photography Educator", "Author"],
+    sameAs: ["https://www.instagram.com/enchetjin/", "https://www.enchetjin.com/Biodata"],
+  },
 };
 ---
 
@@ -39,6 +46,7 @@ const jsonLd = {
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <meta name="theme-color" content="#0c0d0c" />
     <meta name="description" content={descId} />
     <link rel="canonical" href={canonical} />
@@ -89,6 +97,7 @@ const jsonLd = {
 
     <script>
       import "../scripts/main";
+      import "../scripts/platform";
     </script>
   </body>
 </html>

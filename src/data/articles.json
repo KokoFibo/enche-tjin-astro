@@ -29,7 +29,8 @@
         "By limiting yourself to one focal length, your feet become the zoom. You begin to anticipate distance, perspective compression, and background separation intuitively. A small constraint can make every visual decision clearer.",
         "When reviewing the frames afterward, ask not only whether the image is sharp or properly exposed, but whether the light carried the feeling you experienced while standing there. Patience is part of the creative process."
       ]
-    }
+    },
+    "access": "tier1"
   },
   {
     "id": "focal-lengths",
@@ -63,7 +64,8 @@
         "Moving to 50mm gently narrows attention. Its perspective resembles the way our eyes concentrate on a subject without compressing space as aggressively as a telephoto lens. It is useful for separating the subject from the background naturally.",
         "Choose the lens after you understand the story you want to carry. The right equipment helps you move closer to your visual intention, not further away from it."
       ]
-    }
+    },
+    "access": "tier1"
   },
   {
     "id": "negative-space",
@@ -97,6 +99,199 @@
         "Before pressing the shutter, try subtracting one element. Often, stepping half a meter to the left is enough to remove a distracting highlight and balance the entire photograph.",
         "Negative space is not emptiness. It is a pause that gives attention to the subject and makes the story feel more open."
       ]
+    },
+    "access": "tier1"
+  },
+  {
+    "id": "bedah-komposisi-tiga-lapisan",
+    "access": "tier2",
+    "image": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1500&q=84",
+    "category": {
+      "id": "Khusus Member",
+      "en": "Members only"
+    },
+    "readTime": {
+      "id": "8 menit baca",
+      "en": "8 min read"
+    },
+    "title": {
+      "id": "Bedah komposisi: tiga lapisan visual pada foto jalanan",
+      "en": "Composition breakdown: three visual layers in street photos"
+    },
+    "standfirst": {
+      "id": "Studi kasus penempatan latar depan, subjek, dan latar belakang agar foto datar terasa punya kedalaman.",
+      "en": "A case study in placing foreground, subject, and background so a flat photo gains depth."
+    },
+    "paragraphs": {
+      "id": [
+        "Tantangan terbesar fotografi adalah menerjemahkan dunia tiga dimensi ke bidang datar. Teknik pelapisan membantu menjawabnya, dan tulisan ini membedahnya lewat satu pemotretan di kawasan kota tua.",
+        "Lapisan pertama adalah latar depan. Pada pemotretan ini lensa 28mm dipakai pada f/8, sehingga jarak hiperfokal menjaga objek latar depan sejauh 1,2 meter tetap terbaca bersama subjek utama di jarak 3,5 meter.",
+        "Lapisan kedua adalah subjek. Perhatikan bagaimana garis arsitektur mengarahkan mata secara diagonal dari sudut kiri bawah menuju titik kontras tertinggi, tempat subjek melangkah masuk ke berkas cahaya.",
+        "Lapisan ketiga adalah latar belakang. Ia tidak perlu tajam, tetapi perlu punya nada yang berbeda dari subjek. Di sini bayangan gedung menjadi bidang gelap yang membuat subjek terpisah.",
+        "Galeri di bawah memperlihatkan tiga bingkai dari urutan yang sama, lengkap dengan catatan posisi kamera dan alasan satu bingkai dipilih."
+      ],
+      "en": [
+        "The biggest challenge in photography is translating a three-dimensional world onto a flat plane. Layering helps, and this piece breaks it down through one shoot in an old town district.",
+        "The first layer is the foreground. A 28mm lens at f/8 was used so the hyperfocal distance keeps a foreground object 1.2 metres away readable together with the main subject at 3.5 metres.",
+        "The second layer is the subject. Notice how architectural lines lead the eye diagonally from the lower left to the highest-contrast point, where the subject steps into a shaft of light.",
+        "The third layer is the background. It does not need to be sharp, but it needs a different tone from the subject. Here the building's shadow becomes a dark plane that separates the subject.",
+        "The gallery below shows three frames from the same sequence, with notes on camera position and why one frame was chosen."
+      ]
+    },
+    "gallery": [
+      {
+        "src": "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1100&q=84",
+        "caption": {
+          "id": "Bingkai 1: latar depan terlalu dominan",
+          "en": "Frame 1: the foreground dominates"
+        }
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1100&q=84",
+        "caption": {
+          "id": "Bingkai 2: garis menuntun ke subjek",
+          "en": "Frame 2: lines lead to the subject"
+        }
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1100&q=84",
+        "caption": {
+          "id": "Bingkai 3: pilihan akhir",
+          "en": "Frame 3: the final pick"
+        }
+      }
+    ]
+  },
+  {
+    "id": "studi-kasus-cahaya-jendela",
+    "access": "tier2",
+    "image": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1500&q=84",
+    "category": {
+      "id": "Khusus Member",
+      "en": "Members only"
+    },
+    "readTime": {
+      "id": "6 menit baca",
+      "en": "6 min read"
+    },
+    "title": {
+      "id": "Studi kasus: cahaya jendela untuk potret natural",
+      "en": "Case study: window light for natural portraits"
+    },
+    "standfirst": {
+      "id": "Satu jendela, satu reflektor, dan tiga posisi subjek yang menghasilkan karakter potret berbeda.",
+      "en": "One window, one reflector, and three subject positions that produce three portrait moods."
+    },
+    "paragraphs": {
+      "id": [
+        "Cahaya jendela adalah studio paling murah yang ada. Tulisan ini memakai satu jendela besar menghadap utara, satu reflektor putih, dan satu model yang bergeser tiga kali.",
+        "Posisi pertama, subjek menghadap jendela, memberi cahaya rata dan lembut. Cocok untuk potret yang tenang, tetapi bentuk wajah cenderung datar.",
+        "Posisi kedua, subjek membuat sudut 45 derajat terhadap jendela, memunculkan bayangan di sisi wajah. Reflektor di sisi gelap mengangkat bayangan sampai sekitar satu stop.",
+        "Posisi ketiga, subjek memunggungi jendela sebagian, menghasilkan rim light tipis. Eksposur dibaca dari wajah, bukan dari jendela, agar detail kulit tetap terjaga.",
+        "Setiap posisi disertai pengaturan kamera dan catatan retouching singkat pada galeri di bawah."
+      ],
+      "en": [
+        "Window light is the cheapest studio there is. This piece uses one large north-facing window, one white reflector, and one model who shifts three times.",
+        "In the first position the subject faces the window, giving even, soft light. It suits calm portraits, though facial structure tends to flatten.",
+        "In the second position the subject sits at 45 degrees to the window, which brings shadow to one side of the face. A reflector on the dark side lifts the shadow by about one stop.",
+        "In the third position the subject turns partly away from the window, producing a thin rim light. Exposure is read from the face, not the window, to protect skin detail.",
+        "Each position comes with camera settings and brief retouching notes in the gallery below."
+      ]
+    },
+    "gallery": [
+      {
+        "src": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1100&q=84",
+        "caption": {
+          "id": "Posisi 2: sudut 45 derajat",
+          "en": "Position 2: 45 degrees"
+        }
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1100&q=84",
+        "caption": {
+          "id": "Posisi 3: rim light tipis",
+          "en": "Position 3: thin rim light"
+        }
+      },
+      {
+        "src": "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=84",
+        "caption": {
+          "id": "Hasil akhir setelah retouching",
+          "en": "Final result after retouching"
+        }
+      }
+    ]
+  },
+  {
+    "id": "video-olah-raw-kontras-tinggi",
+    "access": "tier3",
+    "image": "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1500&q=84",
+    "category": {
+      "id": "Video khusus",
+      "en": "Exclusive video"
+    },
+    "readTime": {
+      "id": "18 menit video",
+      "en": "18 min video"
+    },
+    "title": {
+      "id": "Video: mengolah RAW kontras tinggi tanpa halo",
+      "en": "Video: editing high-contrast RAW files without halos"
+    },
+    "standfirst": {
+      "id": "Menyeimbangkan langit terang dan bayangan pekat dengan masking lokal dan tone curve.",
+      "en": "Balancing a bright sky and deep shadows with local masks and tone curves."
+    },
+    "paragraphs": {
+      "id": [
+        "Memotret lanskap dengan langit sangat terang sering memaksa kita memilih antara detail awan dan detail bayangan di daratan. Video ini menunjukkan cara mendapatkan keduanya.",
+        "Alurnya non-destruktif: kalibrasi profil warna dasar, luminance range mask untuk memisahkan langit, lalu kontrol saturasi selektif pada bayangan.",
+        "Di akhir video ditunjukkan cara memeriksa halo dengan memperbesar tepi horizon dan menyesuaikan feathering mask."
+      ],
+      "en": [
+        "Shooting landscapes with a very bright sky often forces a choice between cloud detail and shadow detail on the ground. This video shows how to keep both.",
+        "The workflow is non-destructive: calibrate the base color profile, use a luminance range mask to separate the sky, then apply selective saturation to the shadows.",
+        "The video ends by showing how to check for halos by zooming into the horizon edge and adjusting mask feathering."
+      ]
+    },
+    "video": {
+      "duration": "18:42"
+    }
+  },
+  {
+    "id": "video-zone-focusing-jalanan",
+    "access": "tier3",
+    "image": "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1500&q=84",
+    "category": {
+      "id": "Video khusus",
+      "en": "Exclusive video"
+    },
+    "readTime": {
+      "id": "14 menit video",
+      "en": "14 min video"
+    },
+    "title": {
+      "id": "Video: zone focusing untuk foto jalanan",
+      "en": "Video: zone focusing for street photography"
+    },
+    "standfirst": {
+      "id": "Mengatur jarak fokus di muka agar momen cepat tidak terlewat.",
+      "en": "Pre-setting focus distance so fast moments are not missed."
+    },
+    "paragraphs": {
+      "id": [
+        "Autofokus tidak selalu cukup cepat untuk momen jalanan. Zone focusing memindahkan keputusan fokus ke sebelum momen terjadi.",
+        "Video ini memakai lensa 28mm dan 35mm, menunjukkan cara membaca skala jarak dan memilih bukaan agar satu zona jarak tetap tajam.",
+        "Bagian terakhir berisi latihan lapangan selama sepuluh menit yang bisa Anda ulangi di lingkungan sendiri."
+      ],
+      "en": [
+        "Autofocus is not always fast enough for street moments. Zone focusing moves the focus decision to before the moment happens.",
+        "This video uses 28mm and 35mm lenses, showing how to read the distance scale and choose an aperture that keeps one distance zone sharp.",
+        "The final part is a ten-minute field exercise you can repeat in your own surroundings."
+      ]
+    },
+    "video": {
+      "duration": "14:20"
     }
   }
 ]

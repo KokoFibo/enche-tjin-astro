@@ -1,0 +1,23 @@
+---
+import Bi from "./Bi.astro";
+interface Props {
+  eyebrow: { id: string; en: string };
+  title: { id: string; en: string };
+  text: { id: string; en: string };
+  href: string;
+  cta: { id: string; en: string };
+}
+const { eyebrow, title, text, href, cta } = Astro.props;
+---
+<section class="cta-band section">
+  <div class="cta-inner">
+    <div>
+      <p class="eyebrow reveal"><Bi {...eyebrow} /></p>
+      <h2 class="display-title reveal"><Bi {...title} /></h2>
+    </div>
+    <div class="cta-actions reveal">
+      <p class="body-copy"><Bi {...text} /></p>
+      <a class="button button-gold" href={href}><span><Bi {...cta} /></span><b>↗</b></a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,6 @@
+---
+/* Teks dua bahasa (ID / EN). Dialihkan oleh i18n lewat data-lang-block. */
+interface Props { id: string; en: string }
+const { id, en } = Astro.props;
+---
+<span data-lang-block="id" set:html={id} /><span data-lang-block="en" hidden set:html={en} />

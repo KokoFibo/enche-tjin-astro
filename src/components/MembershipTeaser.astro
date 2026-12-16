@@ -1,0 +1,26 @@
+---
+import Bi from "./Bi.astro";
+import { TIERS } from "../data/platform";
+---
+<section class="membership-teaser section" id="membership">
+  <div class="section-label reveal">
+    <span>07 / <b>MEMBERSHIP</b></span><i />
+    <span><Bi id="MAILING LIST · KONTEN KHUSUS" en="MAILING LIST · EXCLUSIVE CONTENT" /></span>
+  </div>
+  <div class="education-heading">
+    <h2 class="display-title reveal"><Bi id="Tiga cara untuk<br /><em>terus membaca.</em>" en="Three ways to<br /><em>keep reading.</em>" /></h2>
+  </div>
+  <div class="tier-grid">
+    {TIERS.map((t) => (
+      <article class="tier-card reveal">
+        <span class="tier-num">{t.num}</span>
+        <h3><Bi {...t.name} /></h3>
+        <p class="tier-price"><strong><Bi {...t.priceLabel} /></strong> <small><Bi {...t.period} /></small></p>
+        <p class="tier-lead"><Bi {...t.lead} /></p>
+      </article>
+    ))}
+  </div>
+  <div class="section-more reveal">
+    <a class="text-link" href="/membership"><span><Bi id="Lihat paket dan daftar" en="See plans and join" /></span><b>↗</b></a>
+  </div>
+</section>

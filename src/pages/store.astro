@@ -1,129 +1,209 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { DIGITAL_PRODUCTS } from "../data/platform.js";
+import Bi from "../components/Bi.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { PRODUCTS, PAYMENT_METHODS } from "../data/platform";
 ---
 
-<Layout title="Toko Digital: E-Book & File RAW — Infofotografi.com">
-  <section class="page-section container">
-    <p class="eyebrow">TOKO PRODUK DIGITAL</p>
-    <h1>E-Book Fotografi & File RAW Latihan</h1>
-    <p class="lead">
-      Tingkatkan pemahaman teori dan keterampilan olah digital Anda dengan buku
-      elektronik resmi dan file mentah asli karya Enche Tjin.
-    </p>
-
-    <div class="store-grid">
-      {DIGITAL_PRODUCTS.map((item) => (
-        <div class="product-card">
-          <div>
-            <span class="product-type">{item.type}</span>
-            <h2>{item.title}</h2>
-            <p class="product-format">Format: {item.format}</p>
-            <p>{item.description}</p>
-          </div>
-          <div class="product-footer">
-            <span class="product-price">{item.price}</span>
-            <button
-              type="button"
-              class="btn-primary buy-product-btn"
-              data-title={item.title}
-              data-price={item.price}
-              data-file={item.fileSample}
-            >
-              Beli & Unduh
-            </button>
-          </div>
-        </div>
-      ))}
+<Layout
+  titleId="Toko — Infofotografi"
+  titleEn="Store — Infofotografi"
+  descId="E-book fotografi dan paket file RAW untuk berlatih mengedit, tersedia sebagai unduhan digital."
+  descEn="Photography e-books and RAW file packs for editing practice, available as digital downloads."
+>
+  <section class="section platform-page">
+    <div class="section-label reveal">
+      <span>06 / <b data-i18n="navStore">TOKO</b></span><i />
+      <span><Bi id="E-BOOK · FILE RAW" en="E-BOOKS · RAW FILES" /></span>
+    </div>
+    <div class="journal-heading">
+      <h1 class="display-title reveal"><Bi id="Belajar dari<br /><em>file aslinya.</em>" en="Learn from<br /><em>the originals.</em>" /></h1>
+      <p class="body-copy reveal"><Bi id="E-book dan paket file RAW yang bisa diunduh setelah pembayaran terkonfirmasi." en="E-books and RAW file packs, available to download once payment is confirmed." /></p>
     </div>
 
-    <div id="download-panel" class="download-panel" style="display: none;">
-      <h3>Simulasi Pesanan Berhasil & Akses Unduhan</h3>
-      <p id="order-summary"></p>
-      <a id="download-link-btn" href="#unduh-simulasi" class="btn-outline">
-        ⬇ Unduh File Digital Sekarang
-      </a>
+    <div class="journal-tools reveal">
+      <div class="filter-tabs" role="tablist">
+        <button class="active" type="button" data-store-filter="all"><Bi id="Semua" en="All" /></button>
+        <button type="button" data-store-filter="ebook">E-book</button>
+        <button type="button" data-store-filter="raw"><Bi id="File RAW" en="RAW files" /></button>
+      </div>
+      <p class="demo-note"><Bi id="Mode demo: pembayaran disimulasikan." en="Demo mode: payment is simulated." /></p>
+    </div>
+
+    <div class="product-grid">
+      {
+        PRODUCTS.map((p) => (
+          <article class="product-card reveal" data-type={p.type} data-product={p.id}>
+            <div class={`product-cover ${p.cover}`}>
+              <small>{p.type === "ebook" ? "E-BOOK" : "RAW"}</small>
+              <h3 set:html={p.coverTitle} />
+            </div>
+            <div class="product-body">
+              <span class="article-kicker"><b><Bi {...p.format} /></b></span>
+              <h2><Bi {...p.title} /></h2>
+              <p><Bi {...p.desc} /></p>
+              <div class="product-foot">
+                <strong>Rp {p.price.toLocaleString("id-ID")}</strong>
+                <button class="text-link" type="button" data-add={p.id}><span data-add-label><Bi id="Tambah ke keranjang" en="Add to cart" /></span><b>+</b></button>
+              </div>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="orders-block" id="pesanan">
+      <div class="section-label"><span><b><Bi id="PESANAN ANDA" en="YOUR ORDERS" /></b></span><i /></div>
+      <div id="orderList" class="order-list"></div>
     </div>
   </section>
+
+  <div class="cart-bar" id="cartBar" hidden>
+    <p><strong id="cartCount"></strong> <span id="cartTotal"></span></p>
+    <button class="button button-gold" type="button" id="openCheckout"><span><Bi id="Checkout" en="Checkout" /></span><b>↗</b></button>
+  </div>
+
+  <div class="modal" id="checkoutModal" role="dialog" aria-modal="true" aria-labelledby="coTitle" hidden>
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Tutup">×</button>
+      <div id="coStepForm">
+        <h2 id="coTitle"><Bi id="Checkout" en="Checkout" /></h2>
+        <ul class="co-items" id="coItems"></ul>
+        <form class="contact-form" id="coForm" novalidate>
+          <div class="form-row">
+            <label><span><Bi id="Nama" en="Name" /></span><input name="name" required autocomplete="name" /></label>
+            <label><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+          </div>
+          <fieldset class="plan-options">
+            <legend><Bi id="Metode pembayaran" en="Payment method" /></legend>
+            {PAYMENT_METHODS.map((m, i) => (
+              <label class="plan-option"><input type="radio" name="method" value={m.id} checked={i === 0} /><span><b><Bi {...m.label} /></b></span></label>
+            ))}
+          </fieldset>
+          <button class="button button-gold form-submit" type="submit"><span><Bi id="Buat pesanan" en="Place order" /></span><b>↗</b></button>
+          <p class="form-feedback" id="coMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div id="coStepDone" hidden>
+        <p class="eyebrow"><Bi id="PESANAN DIBUAT" en="ORDER PLACED" /></p>
+        <h2 id="coInvoice"></h2>
+        <p class="body-copy" id="coInstruction"></p>
+        <div class="gate-actions">
+          <button class="button button-gold" type="button" id="coPay"><span><Bi id="Simulasikan pembayaran berhasil" en="Simulate successful payment" /></span><b>✓</b></button>
+          <button class="text-link" type="button" data-close><span><Bi id="Tutup" en="Close" /></span><b>×</b></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <CtaBand />
 </Layout>
 
-<style>
-  .page-section {
-    padding: 3.5rem 0;
-  }
-  .eyebrow {
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    color: #8c7851;
-  }
-  .lead {
-    max-width: 720px;
-    margin-bottom: 2.5rem;
-  }
-  .store-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.75rem;
-  }
-  .product-card {
-    border: 1px solid rgba(140, 120, 81, 0.35);
-    padding: 1.75rem;
-    border-radius: 4px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-  }
-  .product-type {
-    font-size: 0.72rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    color: #8c7851;
-    text-transform: uppercase;
-  }
-  .product-format {
-    font-size: 0.82rem;
-    opacity: 0.75;
-    margin-bottom: 0.75rem;
-  }
-  .product-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-top: 1.5rem;
-    padding-top: 1rem;
-    border-top: 1px solid rgba(140, 120, 81, 0.2);
-  }
-  .product-price {
-    font-weight: 700;
-    font-size: 1.1rem;
-  }
-  .download-panel {
-    margin-top: 2.5rem;
-    padding: 1.75rem;
-    border: 1px solid #2e7d32;
-    background: rgba(46, 125, 50, 0.08);
-    border-radius: 4px;
-  }
-</style>
-
 <script>
-  const panel = document.getElementById("download-panel");
-  const summary = document.getElementById("order-summary");
-  const dlBtn = document.getElementById("download-link-btn");
+  import { $, $$ } from "../scripts/env";
+  import { PRODUCTS, PAYMENT_METHODS } from "../data/platform";
+  import { L, esc, rupiah, orders, save, uid, fmtDate, getSession, members, type Order } from "../scripts/demo";
 
-  document.querySelectorAll(".buy-product-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      summary.textContent = `Pembayaran terkonfirmasi untuk "${btn.dataset.title}" (${btn.dataset.price}). Tautan unduhan aktif siap digunakan: ${btn.dataset.file}`;
-      dlBtn.textContent = `⬇ Unduh ${btn.dataset.file}`;
-      panel.style.display = "block";
-      panel.scrollIntoView({ behavior: "smooth" });
+  const cart = new Set<string>();
+  const get = (id: string) => PRODUCTS.find((p) => p.id === id)!;
+  const bi = (o: { id: string; en: string }) => L(o.id, o.en);
+  const mine = (): string[] => { try { return JSON.parse(localStorage.getItem("ifo:myorders") || "[]"); } catch { return []; } };
+  const remember = (id: string) => { try { localStorage.setItem("ifo:myorders", JSON.stringify([...mine(), id])); } catch {} };
+
+  /* Filter */
+  $$("[data-store-filter]").forEach((b) => b.addEventListener("click", () => {
+    const f = b.dataset.storeFilter;
+    $$("[data-store-filter]").forEach((x) => x.classList.toggle("active", x === b));
+    $$("[data-product]").forEach((c) => c.classList.toggle("is-hidden", f !== "all" && c.dataset.type !== f));
+  }));
+
+  /* Keranjang */
+  function renderCart() {
+    const ids = [...cart];
+    const total = ids.reduce((n, id) => n + get(id).price, 0);
+    $("#cartBar")!.hidden = ids.length === 0;
+    $("#cartCount")!.textContent = L(`${ids.length} produk`, `${ids.length} item${ids.length > 1 ? "s" : ""}`);
+    $("#cartTotal")!.textContent = rupiah(total);
+    $$("[data-add]").forEach((b) => {
+      const on = cart.has(b.dataset.add!);
+      b.classList.toggle("on", on);
+      $("[data-add-label]", b)!.textContent = on ? L("Dihapus dari keranjang", "Remove from cart") : L("Tambah ke keranjang", "Add to cart");
+      $("b", b)!.textContent = on ? "−" : "+";
     });
+  }
+  $$("[data-add]").forEach((b) => b.addEventListener("click", () => { const id = b.dataset.add!; cart.has(id) ? cart.delete(id) : cart.add(id); renderCart(); }));
+
+  /* Modal */
+  const modal = $("#checkoutModal")!;
+  const stepForm = $("#coStepForm")!, stepDone = $("#coStepDone")!;
+  let lastOrder: string | null = null;
+  const openModal = () => {
+    stepForm.hidden = false; stepDone.hidden = true; $("#coMsg")!.textContent = "";
+    $("#coItems")!.innerHTML = [...cart].map((id) => `<li><span>${esc(bi(get(id).title))}</span><b>${rupiah(get(id).price)}</b></li>`).join("") +
+      `<li class="co-total"><span>Total</span><b>${rupiah([...cart].reduce((n, id) => n + get(id).price, 0))}</b></li>`;
+    const s = getSession(); const f = $<HTMLFormElement>("#coForm")!;
+    if (s) { (f.elements.namedItem("name") as HTMLInputElement).value = s.name; (f.elements.namedItem("email") as HTMLInputElement).value = s.email; }
+    modal.hidden = false; document.body.classList.add("dialog-open");
+    (f.elements.namedItem("name") as HTMLInputElement).focus();
+  };
+  const closeModal = () => { modal.hidden = true; document.body.classList.remove("dialog-open"); };
+  $("#openCheckout")?.addEventListener("click", openModal);
+  $$("[data-close]", modal).forEach((b) => b.addEventListener("click", closeModal));
+  modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeModal(); });
+
+  $("#coForm")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const f = e.target as HTMLFormElement;
+    const fd = new FormData(f);
+    const name = String(fd.get("name") || "").trim(), email = String(fd.get("email") || "").trim();
+    if (!name || !/^\S+@\S+\.\S+$/.test(email)) { $("#coMsg")!.textContent = L("Lengkapi nama dan email yang valid.", "Enter your name and a valid email."); return; }
+    const items = [...cart].map((id) => ({ id, title: get(id).title.id, price: get(id).price }));
+    const o: Order = { id: "INV-" + (1000 + orders().length + 1), name, email, items, total: items.reduce((n, i) => n + i.price, 0), method: String(fd.get("method")), status: "pending", date: new Date().toISOString() };
+    save("orders", [...orders(), o]); remember(o.id); lastOrder = o.id; cart.clear(); renderCart(); renderOrders();
+    const method = PAYMENT_METHODS.find((m) => m.id === o.method)!;
+    $("#coInvoice")!.textContent = `${o.id} · ${rupiah(o.total)}`;
+    $("#coInstruction")!.textContent = L(
+      `Status: menunggu pembayaran via ${method.label.id}. Pada versi produksi, instruksi pembayaran asli ditampilkan di sini. Untuk demo, tekan tombol di bawah.`,
+      `Status: awaiting payment via ${method.label.en}. In production, real payment instructions appear here. For the demo, press the button below.`);
+    stepForm.hidden = true; stepDone.hidden = false;
+  });
+  $("#coPay")?.addEventListener("click", () => {
+    if (!lastOrder) return;
+    const list = orders(); const o = list.find((x) => x.id === lastOrder); if (o) { o.status = "paid"; save("orders", list); }
+    closeModal(); renderOrders(); $("#pesanan")?.scrollIntoView({ behavior: "smooth" });
   });
 
-  dlBtn?.addEventListener("click", (e) => {
-    e.preventDefault();
-    alert(
-      "Simulasi unduhan file digital dimulai. Pada sistem produksi, file dikirim melalui tautan terenkripsi berbatas waktu.",
-    );
+  /* Pesanan */
+  const STATUS = () => ({ pending: L("Menunggu pembayaran", "Awaiting payment"), paid: L("Dibayar", "Paid"), cancelled: L("Dibatalkan", "Cancelled") });
+  function renderOrders() {
+    const s = getSession();
+    const list = orders().filter((o) => mine().includes(o.id) || (s && o.email.toLowerCase() === s.email.toLowerCase())).reverse();
+    const st = STATUS();
+    $("#orderList")!.innerHTML = list.length ? list.map((o) => `
+      <article class="order">
+        <div><strong>${esc(o.id)}</strong><small>${fmtDate(o.date)} · ${rupiah(o.total)}</small></div>
+        <ul>${o.items.map((i) => `<li>${esc(i.title)}</li>`).join("")}</ul>
+        <span class="status s-${o.status}">${st[o.status]}</span>
+        <div class="order-actions">
+          ${o.status === "pending" ? `<button class="text-link" data-pay="${o.id}"><span>${L("Bayar (simulasi)", "Pay (simulated)")}</span><b>✓</b></button>` : ""}
+          ${o.status === "paid" ? o.items.map((i) => `<button class="text-link" data-dl="${o.id}:${i.id}"><span>${L("Unduh", "Download")}</span><b>↓</b></button>`).join("") : ""}
+        </div>
+      </article>`).join("") : `<p class="comment-empty">${L("Belum ada pesanan dari perangkat ini.", "No orders from this device yet.")}</p>`;
+  }
+  $("#orderList")?.addEventListener("click", (e) => {
+    const t = (e.target as HTMLElement).closest<HTMLElement>("[data-pay],[data-dl]"); if (!t) return;
+    if (t.dataset.pay) { const l = orders(); const o = l.find((x) => x.id === t.dataset.pay); if (o) { o.status = "paid"; save("orders", l); renderOrders(); } return; }
+    const [oid, pid] = t.dataset.dl!.split(":");
+    const o = orders().find((x) => x.id === oid); const p = get(pid);
+    if (!o || o.status !== "paid") return;
+    const body = `${p.title.id}\n\nBerkas demo untuk presentasi. Pada versi produksi, tombol ini mengunduh berkas asli (${p.format.id}).\nPesanan: ${o.id}\nPembeli: ${o.name} <${o.email}>\n`;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([body], { type: "text/plain" }));
+    a.download = `${p.file}-DEMO.txt`; a.click(); URL.revokeObjectURL(a.href);
   });
+
+  void members;
+  renderCart(); renderOrders();
+  document.addEventListener("languagechange", () => { renderCart(); renderOrders(); });
+  document.addEventListener("sessionchange", renderOrders);
 </script>

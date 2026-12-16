@@ -1,0 +1,23 @@
+---
+import Layout from "../layouts/Layout.astro";
+import articles from "../data/articles.json";
+const seed = articles.map((a) => ({ slug: a.id, title: a.title.id, category: a.category.id, access: a.access, standfirst: a.standfirst.id }));
+---
+
+<Layout titleId="Dashboard Admin (Demo) — Infofotografi.com" titleEn="Admin Dashboard (Demo) — Infofotografi.com" noindex>
+  <section class="section platform-page admin-page">
+    <div class="section-label"><span><b>ADMIN</b> / DEMO</span><i /><span>DASHBOARD INTERNAL TIM</span></div>
+    <div class="journal-heading">
+      <h1 class="display-title">Dashboard <em>admin.</em></h1>
+      <p class="body-copy">Tampilan pengelolaan untuk tim. Semua data terhubung dengan situs publik di browser ini: daftar sebagai anggota, pesan produk, booking kelas, atau tulis komentar di situs, lalu lihat hasilnya di sini.</p>
+    </div>
+    <div class="filter-tabs admin-tabs" id="adminTabs" role="tablist" aria-label="Bagian dashboard"></div>
+    <div id="adminView" class="admin-view"></div>
+    <p class="admin-toast" id="adminToast" role="status" aria-live="polite"></p>
+  </section>
+  <script type="application/json" id="seedArticles" set:html={JSON.stringify(seed)} />
+</Layout>
+
+<script>
+  import "../scripts/admin";
+</script>

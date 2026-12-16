@@ -2,16 +2,24 @@
 import Layout from "../layouts/Layout.astro";
 import Services from "../components/Services.astro";
 import Faq from "../components/Faq.astro";
+import Band from "../components/Band.astro";
 import CtaBand from "../components/CtaBand.astro";
 ---
 
 <Layout
-  titleId="Edukasi — Enche Tjin"
-  titleEn="Education — Enche Tjin"
+  titleId="Edukasi — Infofotografi"
+  titleEn="Education — Infofotografi"
   descId="Workshop fotografi, private coaching, tur fotografi, dan corporate training bersama Enche Tjin."
   descEn="Photography workshops, private coaching, photography tours, and corporate training with Enche Tjin."
 >
   <Services />
+  <Band
+    eyebrow={{ id: "KELAS PRIVAT", en: "PRIVATE CLASSES" }}
+    title={{ id: "Lihat jadwal<br /><em>dan booking.</em>", en: "See the schedule<br /><em>and book.</em>" }}
+    text={{ id: "Jadwal, kuota, dan pendaftaran kelas privat tersedia online.", en: "Schedules, seats, and private class booking are available online." }}
+    href="/classes"
+    cta={{ id: "Buka kelas privat", en: "Open private classes" }}
+  />
   <Faq />
   <CtaBand />
 </Layout>

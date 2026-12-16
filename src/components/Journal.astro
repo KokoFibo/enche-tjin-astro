@@ -1,10 +1,12 @@
 ---
 import { journalCards, journalFilters } from "../data/site";
+import AdBanner from "./AdBanner.astro";
 interface Props {
   /** Beranda: tanpa filter/pencarian, dengan tautan ke halaman jurnal. */
   preview?: boolean;
 }
 const { preview = false } = Astro.props;
+const cards = preview ? journalCards.slice(0, 3) : journalCards;
 ---
 
 <section class="journal section" id="journal">
@@ -49,15 +51,24 @@ const { preview = false } = Astro.props;
     )
   }
 
+  {!preview && <AdBanner position="journal" />}
+
   <div class="journal-grid" id="journalGrid">
     {
-      journalCards.map((c, i) => (
+      cards.map((c, i) => (
         <article
           class:list={["article-card reveal", c.featured ? "article-featured" : "article-small"]}
           data-journal-category={c.cat}
         >
           <a class="article-visual" href={`/journal/${c.slug}`} aria-label={`Baca artikel ${c.aria}`}>
             <img src={c.img} alt={c.alt} loading="lazy" />
+            {c.access && c.access !== "tier1" && (
+              <em class="access-badge">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+                <b data-i18n={c.access === "tier2" ? "accessTier2" : "accessTier3"}>{c.access === "tier2" ? "Tier 2" : "Tier 3 · Video"}</b>
+              </em>
+            )}
+            {c.video && <i class="play-mark" aria-hidden="true">▶</i>}
             <span>{String(i + 1).padStart(2, "0")}</span>
           </a>
           <div class="article-body">

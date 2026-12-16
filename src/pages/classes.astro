@@ -1,172 +1,194 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import { PRIVATE_CLASSES } from "../data/platform.js";
+import Bi from "../components/Bi.astro";
+import CtaBand from "../components/CtaBand.astro";
+import { CLASSES } from "../data/platform";
 ---
 
-<Layout title="Kelas Fotografi Privat — Infofotografi.com">
-  <section class="page-section container">
-    <p class="eyebrow">KELAS & MENTORING PRIVAT</p>
-    <h1>Jadwal Kelas Fotografi & Pendaftaran Peserta</h1>
-    <p class="lead">
-      Belajar langsung dalam kelompok kecil agar setiap peserta mendapatkan
-      perhatian dan evaluasi teknis secara maksimal.
-    </p>
-
-    <div class="class-list">
-      {PRIVATE_CLASSES.map((cls) => (
-        <div class="class-card">
-          <div class="class-info">
-            <span class="level-tag">
-              {cls.level} • Sisa Kuota: {cls.quotaLeft} dari {cls.quotaTotal}{" "}
-              kursi
-            </span>
-            <h2>{cls.title}</h2>
-            <p class="meta">
-              <strong>Jadwal:</strong> {cls.schedule}
-            </p>
-            <p class="meta">
-              <strong>Lokasi:</strong> {cls.location}
-            </p>
-            <p>{cls.summary}</p>
-          </div>
-          <div class="class-action">
-            <span class="class-price">{cls.price}</span>
-            <button
-              type="button"
-              class="btn-primary book-class-btn"
-              data-class-title={cls.title}
-            >
-              Daftar Kelas Ini
-            </button>
-          </div>
-        </div>
-      ))}
+<Layout
+  titleId="Kelas Privat — Infofotografi"
+  titleEn="Private Classes — Infofotografi"
+  descId="Kelas fotografi privat dengan jadwal, kuota, dan pendaftaran online."
+  descEn="Private photography classes with schedules, limited seats, and online booking."
+>
+  <section class="section platform-page">
+    <div class="section-label reveal">
+      <span>03 / <b><Bi id="KELAS PRIVAT" en="PRIVATE CLASSES" /></b></span><i />
+      <span><Bi id="JADWAL · KUOTA · BOOKING" en="SCHEDULE · SEATS · BOOKING" /></span>
+    </div>
+    <div class="journal-heading">
+      <h1 class="display-title reveal"><Bi id="Kelas kecil,<br /><em>perhatian penuh.</em>" en="Small classes,<br /><em>full attention.</em>" /></h1>
+      <p class="body-copy reveal"><Bi id="Pilih kelas dan jadwal, lalu kirim permintaan booking. Kuota tiap sesi dibatasi agar tiap peserta mendapat perhatian." en="Choose a class and a date, then send a booking request. Each session is capped so every participant gets attention." /></p>
     </div>
 
-    <div id="booking-box" class="booking-box" style="display: none;">
-      <h3 id="booking-heading">Formulir Pendaftaran Kelas</h3>
-      <form id="booking-form" class="booking-form">
-        <input
-          type="text"
-          id="participant-name"
-          placeholder="Nama Lengkap Peserta"
-          required
-        />
-        <input
-          type="tel"
-          id="participant-wa"
-          placeholder="Nomor WhatsApp Aktif"
-          required
-        />
-        <input
-          type="text"
-          id="participant-gear"
-          placeholder="Kamera & Lensa yang Digunakan (Opsional)"
-        />
-        <button type="submit" class="btn-primary">
-          Konfirmasi Booking Kelas
-        </button>
-      </form>
-      <p id="booking-result" class="booking-result"></p>
+    <div class="class-list" id="classList">
+      {
+        CLASSES.map((c) => (
+          <article class="class-row reveal" data-class={c.id}>
+            <div class="class-main">
+              <span class="article-kicker"><b><Bi {...c.level} /></b> · <Bi {...c.duration} /> · <Bi {...c.place} /></span>
+              <h2><Bi {...c.title} /></h2>
+              <p class="body-copy"><Bi {...c.desc} /></p>
+              <p class="class-price">Rp {c.price.toLocaleString("id-ID")} <small><Bi id="per peserta" en="per person" /></small></p>
+            </div>
+            <ul class="session-list" data-sessions={c.id}></ul>
+          </article>
+        ))
+      }
+    </div>
+
+    <div class="orders-block" id="bookingBlock">
+      <div class="section-label"><span><b><Bi id="BOOKING ANDA" en="YOUR BOOKINGS" /></b></span><i /></div>
+      <div id="bookingList" class="order-list"></div>
     </div>
   </section>
+
+  <div class="modal" id="bookModal" role="dialog" aria-modal="true" aria-labelledby="bkTitle" hidden>
+    <div class="modal-box">
+      <button class="modal-close" type="button" data-close aria-label="Tutup">×</button>
+      <div id="bkStepForm">
+        <p class="eyebrow" id="bkWhen"></p>
+        <h2 id="bkTitle"></h2>
+        <form class="contact-form" id="bkForm" novalidate>
+          <div class="form-row">
+            <label><span><Bi id="Nama" en="Name" /></span><input name="name" required autocomplete="name" /></label>
+            <label><span>Email</span><input name="email" type="email" required autocomplete="email" /></label>
+          </div>
+          <div class="form-row">
+            <label><span>WhatsApp</span><input name="phone" type="tel" required autocomplete="tel" /></label>
+            <label><span><Bi id="Jumlah peserta" en="Participants" /></span><input name="people" type="number" min="1" value="1" required /></label>
+          </div>
+          <div class="form-row">
+            <label><span data-i18n="bkLevel">Level fotografi</span>
+              <select name="level" required>
+                <option value="Pemula" data-i18n="lvBeginner">Pemula</option>
+                <option value="Menengah" data-i18n="lvIntermediate">Menengah</option>
+                <option value="Mahir" data-i18n="lvAdvanced">Mahir</option>
+              </select>
+            </label>
+            <label><span data-i18n="bkExp">Pengalaman memotret</span>
+              <select name="experience" required>
+                <option value="Baru mulai" data-i18n="exp0">Baru mulai</option>
+                <option value="Kurang dari 1 tahun" data-i18n="exp1">Kurang dari 1 tahun</option>
+                <option value="1–3 tahun" data-i18n="exp2">1–3 tahun</option>
+                <option value="Lebih dari 3 tahun" data-i18n="exp3">Lebih dari 3 tahun</option>
+              </select>
+            </label>
+          </div>
+          <div class="form-row">
+            <label><span data-i18n="bkCamera">Kamera (merek dan tipe)</span><input name="camera" placeholder="Sony A7 III" /></label>
+            <label><span data-i18n="bkLens">Lensa yang dimiliki</span><input name="lens" placeholder="35mm f/1.8, 24-70mm" /></label>
+          </div>
+          <label class="check"><input type="checkbox" name="nocamera" /><span data-i18n="bkNoCamera">Saya belum punya kamera</span></label>
+          <fieldset class="plan-options interest-options">
+            <legend data-i18n="bkInterest">Jenis foto yang diminati</legend>
+            <div class="interest-grid">
+              <label class="chip-check"><input type="checkbox" name="interest" value="Potret" /><span data-i18n="intPortrait">Potret</span></label>
+              <label class="chip-check"><input type="checkbox" name="interest" value="Lanskap" /><span data-i18n="intLandscape">Lanskap</span></label>
+              <label class="chip-check"><input type="checkbox" name="interest" value="Street" /><span data-i18n="intStreet">Street</span></label>
+              <label class="chip-check"><input type="checkbox" name="interest" value="Travel" /><span data-i18n="intTravel">Travel</span></label>
+              <label class="chip-check"><input type="checkbox" name="interest" value="Produk" /><span data-i18n="intProduct">Produk</span></label>
+              <label class="chip-check"><input type="checkbox" name="interest" value="Lainnya" /><span data-i18n="intOther">Lainnya</span></label>
+            </div>
+          </fieldset>
+          <label><span data-i18n="bkGoal">Apa yang ingin Anda capai dari kelas ini?</span><textarea name="goal" rows="3"></textarea></label>
+          <label><span><Bi id="Catatan (opsional)" en="Notes (optional)" /></span><textarea name="note" rows="2"></textarea></label>
+          <button class="button button-gold form-submit" type="submit"><span><Bi id="Kirim permintaan booking" en="Send booking request" /></span><b>↗</b></button>
+          <p class="form-feedback" id="bkMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+      <div id="bkStepDone" hidden>
+        <p class="eyebrow"><Bi id="BOOKING DITERIMA" en="BOOKING RECEIVED" /></p>
+        <h2 id="bkCode"></h2>
+        <p class="body-copy" id="bkInfo"></p>
+        <button class="text-link" type="button" data-close><span><Bi id="Tutup" en="Close" /></span><b>×</b></button>
+      </div>
+    </div>
+  </div>
+  <CtaBand />
 </Layout>
 
-<style>
-  .page-section {
-    padding: 3.5rem 0;
-  }
-  .eyebrow {
-    font-size: 0.78rem;
-    letter-spacing: 0.14em;
-    color: #8c7851;
-  }
-  .lead {
-    max-width: 720px;
-    margin-bottom: 2.5rem;
-  }
-  .class-list {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-  }
-  .class-card {
-    border: 1px solid rgba(140, 120, 81, 0.35);
-    padding: 1.75rem;
-    border-radius: 4px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 2rem;
-    flex-wrap: wrap;
-  }
-  .class-info {
-    max-width: 650px;
-  }
-  .level-tag {
-    font-size: 0.75rem;
-    color: #8c7851;
-    font-weight: 700;
-  }
-  .meta {
-    font-size: 0.9rem;
-    margin: 0.25rem 0;
-  }
-  .class-action {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.75rem;
-  }
-  .class-price {
-    font-size: 1.25rem;
-    font-weight: 700;
-  }
-  .booking-box {
-    margin-top: 2.5rem;
-    padding: 2rem;
-    border: 1px solid #b79a72;
-    border-radius: 4px;
-    max-width: 560px;
-  }
-  .booking-form {
-    display: flex;
-    flex-direction: column;
-    gap: 0.85rem;
-    margin-top: 1rem;
-  }
-  .booking-form input {
-    padding: 0.7rem;
-    border: 1px solid rgba(140, 120, 81, 0.45);
-    border-radius: 3px;
-  }
-  .booking-result {
-    margin-top: 0.85rem;
-    font-weight: 600;
-    color: #2e7d32;
-  }
-</style>
-
 <script>
-  let selectedClass = "";
-  const box = document.getElementById("booking-box");
-  const heading = document.getElementById("booking-heading");
-  const result = document.getElementById("booking-result");
+  import { $, $$ } from "../scripts/env";
+  import { CLASSES } from "../data/platform";
+  import { L, esc, bookings, save, uid, seatsLeft, fmtDate, rupiah, getSession, extraSessions, type Booking } from "../scripts/demo";
 
-  document.querySelectorAll(".book-class-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      selectedClass = btn.dataset.classTitle;
-      heading.textContent = `Pendaftaran: ${selectedClass}`;
-      result.textContent = "";
-      box.style.display = "block";
-      box.scrollIntoView({ behavior: "smooth" });
+  const bi = (o: { id: string; en: string }) => L(o.id, o.en);
+  const sessionsOf = (c: (typeof CLASSES)[number]) => [...c.sessions, ...(extraSessions()[c.id] || [])];
+  const mine = (): string[] => { try { return JSON.parse(localStorage.getItem("ifo:mybookings") || "[]"); } catch { return []; } };
+  let chosen: { c: (typeof CLASSES)[number]; s: { id: string; date: string; time: string; seats: number } } | null = null;
+
+  function renderSessions() {
+    CLASSES.forEach((c) => {
+      $(`[data-sessions="${c.id}"]`)!.innerHTML = sessionsOf(c).map((s) => {
+        const { quota, left } = seatsLeft(c.id, s.id, s.seats);
+        const pct = quota ? Math.round(((quota - left) / quota) * 100) : 100;
+        return `<li class="session${left === 0 ? " full" : ""}">
+          <div><strong>${fmtDate(s.date)}</strong><small>${s.time} WIB</small></div>
+          <div class="seats"><span>${left === 0 ? L("Penuh", "Full") : L(`Sisa ${left} dari ${quota} kursi`, `${left} of ${quota} seats left`)}</span><i><b style="width:${pct}%"></b></i></div>
+          <button class="text-link" type="button" data-book="${c.id}:${s.id}" ${left === 0 ? "disabled" : ""}><span>${L("Booking", "Book")}</span><b>↗</b></button>
+        </li>`;
+      }).join("");
     });
+  }
+
+  const modal = $("#bookModal")!;
+  const close = () => { modal.hidden = true; document.body.classList.remove("dialog-open"); };
+  $$("[data-close]", modal).forEach((b) => b.addEventListener("click", close));
+  modal.addEventListener("click", (e) => { if (e.target === modal) close(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) close(); });
+
+  $("#classList")!.addEventListener("click", (e) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>("[data-book]"); if (!b || b.hasAttribute("disabled")) return;
+    const [cid, sid] = b.dataset.book!.split(":");
+    const c = CLASSES.find((x) => x.id === cid)!; const s = sessionsOf(c).find((x) => x.id === sid)!;
+    chosen = { c, s };
+    $("#bkTitle")!.textContent = bi(c.title);
+    $("#bkWhen")!.textContent = `${fmtDate(s.date)} · ${s.time} WIB · ${rupiah(c.price)}`;
+    $("#bkStepForm")!.hidden = false; $("#bkStepDone")!.hidden = true; $("#bkMsg")!.textContent = "";
+    const f = $<HTMLFormElement>("#bkForm")!; const u = getSession();
+    if (u) { (f.elements.namedItem("name") as HTMLInputElement).value = u.name; (f.elements.namedItem("email") as HTMLInputElement).value = u.email; }
+    modal.hidden = false; document.body.classList.add("dialog-open");
+    (f.elements.namedItem("name") as HTMLInputElement).focus();
   });
 
-  document.getElementById("booking-form")?.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const name = document.getElementById("participant-name").value;
-    result.textContent = `Terima kasih, ${name}. Data pendaftaran untuk "${selectedClass}" telah tercatat di Dashboard Admin.`;
-    e.target.reset();
+  $("#bkForm")!.addEventListener("submit", (e) => {
+    e.preventDefault(); if (!chosen) return;
+    const fd = new FormData(e.target as HTMLFormElement);
+    const name = String(fd.get("name") || "").trim(), email = String(fd.get("email") || "").trim(), phone = String(fd.get("phone") || "").trim();
+    const people = Math.max(1, Number(fd.get("people")) || 1);
+    const msg = $("#bkMsg")!;
+    if (!name || !phone || !/^\S+@\S+\.\S+$/.test(email)) { msg.textContent = L("Lengkapi nama, email yang valid, dan nomor WhatsApp.", "Enter your name, a valid email, and a WhatsApp number."); return; }
+    const { left } = seatsLeft(chosen.c.id, chosen.s.id, chosen.s.seats);
+    if (people > left) { msg.textContent = L(`Kuota tinggal ${left} kursi.`, `Only ${left} seats left.`); return; }
+    const b: Booking = { id: uid("BK"), classId: chosen.c.id, classTitle: chosen.c.title.id, sessionId: chosen.s.id, sessionDate: chosen.s.date, name, email, phone, people, note: String(fd.get("note") || ""), level: String(fd.get("level") || ""), experience: String(fd.get("experience") || ""), camera: fd.get("nocamera") ? "Belum punya kamera" : String(fd.get("camera") || "").trim(), lens: String(fd.get("lens") || "").trim(), interests: fd.getAll("interest").map(String), goal: String(fd.get("goal") || "").trim(), status: "pending", date: new Date().toISOString() };
+    save("bookings", [...bookings(), b]);
+    try { localStorage.setItem("ifo:mybookings", JSON.stringify([...mine(), b.id])); } catch {}
+    $("#bkCode")!.textContent = b.id;
+    $("#bkInfo")!.textContent = L("Permintaan Anda sudah masuk ke dashboard admin dengan status menunggu konfirmasi. Konfirmasi dan detail pembayaran dikirim lewat email atau WhatsApp.", "Your request is now in the admin dashboard as awaiting confirmation. Confirmation and payment details are sent by email or WhatsApp.");
+    $("#bkStepForm")!.hidden = true; $("#bkStepDone")!.hidden = false;
+    (e.target as HTMLFormElement).reset(); renderSessions(); renderBookings();
   });
+
+  function renderBookings() {
+    const st = { pending: L("Menunggu konfirmasi", "Awaiting confirmation"), confirmed: L("Dikonfirmasi", "Confirmed"), cancelled: L("Dibatalkan", "Cancelled") };
+    const list = bookings().filter((b) => mine().includes(b.id)).reverse();
+    $("#bookingList")!.innerHTML = list.length ? list.map((b) => `
+      <article class="order">
+        <div><strong>${esc(b.id)}</strong><small>${fmtDate(b.date)}</small></div>
+        <ul><li>${esc(b.classTitle)}</li><li>${fmtDate(b.sessionDate)} · ${b.people} ${L("peserta", "participant(s)")}</li></ul>
+        <span class="status s-${b.status === "confirmed" ? "paid" : b.status === "pending" ? "pending" : "cancelled"}">${st[b.status]}</span><span></span>
+      </article>`).join("") : `<p class="comment-empty">${L("Belum ada booking dari perangkat ini.", "No bookings from this device yet.")}</p>`;
+  }
+
+  const bkForm = $<HTMLFormElement>("#bkForm")!;
+  const noCam = bkForm.elements.namedItem("nocamera") as HTMLInputElement;
+  noCam.addEventListener("change", () => {
+    (["camera", "lens"] as const).forEach((n) => { const i = bkForm.elements.namedItem(n) as HTMLInputElement; i.disabled = noCam.checked; if (noCam.checked) i.value = ""; });
+  });
+  bkForm.addEventListener("reset", () => window.setTimeout(() => noCam.dispatchEvent(new Event("change"))));
+
+  renderSessions(); renderBookings();
+  document.addEventListener("languagechange", () => { renderSessions(); renderBookings(); });
+  void uid;
 </script>

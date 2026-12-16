@@ -1,6 +1,11 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import CtaBand from "../../components/CtaBand.astro";
+import Bi from "../../components/Bi.astro";
+import AdBanner from "../../components/AdBanner.astro";
+import Comments from "../../components/Comments.astro";
+import NewsletterBand from "../../components/NewsletterBand.astro";
+import { TIERS, ACCESS_LABEL } from "../../data/platform";
 import articles from "../../data/articles.json";
 
 export function getStaticPaths() {
@@ -17,11 +22,16 @@ export function getStaticPaths() {
 const { article, prev, next } = Astro.props;
 type Bi = { id: string; en: string };
 const langs = ["id", "en"] as const;
+const access = (article.access || "tier1") as "tier1" | "tier2" | "tier3";
+const locked = access !== "tier1";
+const tier = TIERS.find((t) => t.id === access)!;
+const gallery = (article as any).gallery as { src: string; caption: { id: string; en: string } }[] | undefined;
+const video = (article as any).video as { duration: string } | undefined;
 ---
 
 <Layout
-  titleId={`${article.title.id} — Enche Tjin`}
-  titleEn={`${article.title.en} — Enche Tjin`}
+  titleId={`${article.title.id} — Infofotografi`}
+  titleEn={`${article.title.en} — Infofotografi`}
   descId={article.standfirst.id}
   descEn={article.standfirst.en}
   ogImage={article.image}
@@ -66,6 +76,7 @@ const langs = ["id", "en"] as const;
         }
         <div class="article-byline">
           <span>ENCHE TJIN</span><i></i><span data-i18n="sampleEssay">ESAI CONTOH</span>
+          {locked && <><i></i><span><Bi {...ACCESS_LABEL[access]} /></span></>}
         </div>
       </header>
 
@@ -76,12 +87,67 @@ const langs = ["id", "en"] as const;
       {
         langs.map((l) => (
           <div class="article-copy" data-lang-block={l} hidden={l !== "id"}>
-            {(article.paragraphs[l] as string[]).map((p) => (
+            {(article.paragraphs[l] as string[]).slice(0, locked ? 1 : undefined).map((p) => (
               <p>{p}</p>
             ))}
           </div>
         ))
       }
+
+      {
+        locked && (
+          <>
+            <div class="gate" data-gate={access}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="1"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+              <p class="eyebrow">{video ? <Bi id="Tier 3 · Video khusus" en="Tier 3 · Exclusive video" /> : <Bi id="Tier 2 · Konten khusus" en="Tier 2 · Exclusive content" />}</p>
+              <h2>
+                <Bi
+                  id={video ? "Video ini untuk anggota Tier 3." : "Tulisan ini untuk anggota Tier 2 ke atas."}
+                  en={video ? "This video is for Tier 3 members." : "This piece is for Tier 2 members and above."}
+                />
+              </h2>
+              <p class="gate-price">
+                <Bi {...tier.priceLabel} /> <Bi {...tier.period} /> · <Bi id="Tier 3 sudah termasuk akses Tier 2." en="Tier 3 includes Tier 2 access." />
+              </p>
+              <div class="gate-actions">
+                <a class="button button-gold" href={`/membership?plan=${access}#daftar`}><span><Bi {...tier.cta} /></span><b>↗</b></a>
+                <a class="text-link" href="/membership?mode=masuk#daftar" data-gate-signin><span><Bi id="Sudah anggota? Masuk" en="Already a member? Sign in" /></span><b>↗</b></a>
+              </div>
+              <p class="gate-state" data-gate-state></p>
+            </div>
+
+            <div class="gated" data-gated={access} hidden>
+              {video && (
+                <div class="video-demo" data-video data-duration={video.duration}>
+                  <img src={article.image} alt="" />
+                  <button type="button" class="video-play" aria-label="Putar video"><span>▶</span></button>
+                  <div class="video-bar"><i></i></div>
+                  <small><Bi id="Pemutar demo. Video asli dipasang saat produksi." en="Demo player. The real video is added in production." /> · {video.duration}</small>
+                </div>
+              )}
+              {langs.map((l) => (
+                <div class="article-copy no-drop" data-lang-block={l} hidden={l !== "id"}>
+                  {(article.paragraphs[l] as string[]).slice(1).map((p) => (
+                    <p>{p}</p>
+                  ))}
+                </div>
+              ))}
+              {gallery && (
+                <div class="gallery">
+                  {gallery.map((g) => (
+                    <figure>
+                      <img src={g.src} alt={g.caption.id} loading="lazy" />
+                      <figcaption><Bi {...g.caption} /></figcaption>
+                    </figure>
+                  ))}
+                </div>
+              )}
+            </div>
+          </>
+        )
+      }
+
+      <AdBanner position="article" />
 
       <nav class="article-pager" aria-label="Navigasi artikel">
         {
@@ -113,6 +179,48 @@ const langs = ["id", "en"] as const;
         }
       </nav>
     </div>
+    <div class="article-reader comments-wrap">
+      <Comments slug={article.id} title={article.title.id} />
+    </div>
   </article>
+  <NewsletterBand source="Artikel" />
   <CtaBand />
 </Layout>
+
+<script>
+  import { $, $$ } from "../../scripts/env";
+  import { L, canAccess, currentTier, getSession } from "../../scripts/demo";
+
+  const gate = $("[data-gate]");
+  const gated = $("[data-gated]");
+  if (gate && gated) {
+    const need = gate.dataset.gate as "tier2" | "tier3";
+    const apply = () => {
+      const ok = canAccess(need);
+      gated.hidden = !ok;
+      gate.hidden = ok;
+      const s = getSession();
+      const st = $("[data-gate-state]", gate);
+      if (st) st.textContent = s
+        ? L(`Anda masuk sebagai ${s.name} (paket ${(currentTier() || s.tier).replace("tier", "Tier ")}). Paket ini belum mencakup konten ini.`, `Signed in as ${s.name} (${(currentTier() || s.tier).replace("tier", "Tier ")}). This plan does not include this content yet.`)
+        : "";
+      $("[data-gate-signin]", gate)?.toggleAttribute("hidden", Boolean(s));
+    };
+    apply();
+    document.addEventListener("sessionchange", apply);
+    document.addEventListener("languagechange", apply);
+  }
+
+  // Pemutar video demo: hanya simulasi progres.
+  $$("[data-video]").forEach((v) => {
+    const btn = $(".video-play", v)!;
+    const bar = $<HTMLElement>(".video-bar i", v)!;
+    let t: number | undefined;
+    btn.addEventListener("click", () => {
+      if (t) { window.clearInterval(t); t = undefined; v.classList.remove("playing"); return; }
+      v.classList.add("playing");
+      let p = Number(bar.dataset.p || 0);
+      t = window.setInterval(() => { p = Math.min(p + 0.8, 100); bar.dataset.p = String(p); bar.style.width = p + "%"; if (p >= 100) { window.clearInterval(t); t = undefined; v.classList.remove("playing"); } }, 250);
+    });
+  });
+</script>

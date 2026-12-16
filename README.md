@@ -32,6 +32,10 @@ Jika memakai Cloudflare Pages klasik: build command `npm run build`, output dire
 | `/journal`        | Daftar catatan dengan filter + pencarian                                                           |
 | `/journal/[slug]` | Halaman artikel tersendiri (menggantikan dialog lama), dengan navigasi sebelumnya/berikutnya       |
 | `/contact`        | Kontak + form yang membuka aplikasi email                                                          |
+| `/membership`     | Mailing list dan keanggotaan Tier 1 (gratis), Tier 2 (Rp 25rb/bln), Tier 3 (Rp 100rb/bln); daftar, masuk, akun |
+| `/store`          | Toko digital: e-book dan file RAW, keranjang, checkout, status pembayaran, unduhan                  |
+| `/classes`        | Kelas privat: jadwal, kuota, booking                                                               |
+| `/admin`          | Dashboard admin (demo): artikel/CMS, AI Assistant, anggota, pesanan, kelas, iklan, newsletter, komentar |
 | `/404`            | Halaman tidak ditemukan                                                                            |
 
 ## Struktur
@@ -69,3 +73,31 @@ public/assets/              foto Enche Tjin
 4. Ganti tiga esai contoh dengan tulisan asli dan tautan sumber.
 5. Verifikasi alamat email, tautan sosial, dan tautan Infofotografi.
 6. Untuk kontak produksi, gunakan layanan form tepercaya atau email domain resmi.
+
+
+## Fitur platform (sesuai quotation QTN/INFO/001/XII/2026)
+
+Semua fitur memakai desain asli (token warna, huruf, dan pola komponen di `global.css`); gaya tambahannya ada di `src/styles/platform.css`.
+
+| Fitur quotation | Di mana |
+| --- | --- |
+| Website dan CMS | `/journal`, `/admin` tab Artikel (kategori, tag, penulis, SEO dasar, status draft/terbit) |
+| AI Content Assistant | `/admin` tab AI Assistant (tautan YouTube menjadi draft artikel; **simulasi**) |
+| Membership dan konten premium | `/membership`; artikel terkunci per tier di `/journal/[slug]` |
+| Digital Product Store | `/store`, `/admin` tab Pesanan |
+| Private Class Booking | `/classes`, `/admin` tab Kelas |
+| Advertisement Management | slot `AdBanner` (beranda, jurnal, artikel), `/admin` tab Iklan |
+| Newsletter dan Comment Moderation | `NewsletterBand`, `Comments`, `/admin` tab Newsletter dan Komentar |
+
+Tier: **Tier 1** gratis (opt-in email setiap ada postingan baru), **Tier 2** Rp 25.000/bulan (tulisan dan gambar khusus), **Tier 3** Rp 100.000/bulan (video khusus; sudah termasuk Tier 2).
+
+### Mode demo
+
+Situs ini statis, jadi fitur-fitur di atas berjalan sebagai **demo di browser**: data disimpan di `localStorage` (`src/scripts/demo.ts`) dan dipakai bersama oleh situs publik dan `/admin`. Daftar member, pesan produk, booking kelas, atau tulis komentar di situs, lalu lihat hasilnya di dashboard. Tombol "Kembalikan data contoh" ada di tab Ringkasan.
+
+Yang masih simulasi dan perlu backend saat produksi: login dan pembayaran, penguncian konten (saat ini hanya disembunyikan di browser), pengiriman email newsletter, pemanggilan AI dan API key, unduhan berkas asli, serta database. Daftar produk, kelas, dan iklan contoh ada di `src/data/platform.ts`; ganti dengan data asli.
+
+### Catatan tampilan
+
+- Ukuran font terkecil di situs adalah 11px (sebelumnya 5–10px). Di layar ≤ 1320px menu atas berubah menjadi menu hamburger agar 7 item menu tetap muat; tagline logo disembunyikan di layar ≤ 560px.
+- Form booking kelas menanyakan level fotografi, pengalaman, kamera dan lensa, jenis foto yang diminati, dan tujuan belajar. Jawabannya tampil di `/admin` tab Kelas.

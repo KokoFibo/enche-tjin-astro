@@ -6,7 +6,9 @@ export const nav = [
   { href: "/education", key: "navEducation", label: "Edukasi", num: "03" },
   { href: "/books", key: "navBooks", label: "Buku", num: "04" },
   { href: "/journal", key: "navJournal", label: "Jurnal", num: "05" },
-  { href: "/contact", key: "navContact", label: "Kontak", num: "06" },
+  { href: "/store", key: "navStore", label: "Toko", num: "06" },
+  { href: "/membership", key: "navMembership", label: "Membership", num: "07" },
+  { href: "/contact", key: "navContact", label: "Kontak", num: "08" },
 ];
 
 export const filters = [
@@ -53,11 +55,17 @@ export const books = [
   { cover: "cover-cream", html: "BELAJAR<br />EDITING<br />LIGHTROOM", sub: "OLAH DIGITAL", name: "Belajar Editing & Manajemen Foto", key: "bookEditing", label: "Pascaproduksi" },
 ];
 
+export type JournalCard = { slug: string; cat: string; catKey: string; catLabel: string; minutes: number; titleKey: string; title: string; exKey: string; excerpt: string; img: string; alt: string; aria: string; featured?: boolean; access?: "tier1" | "tier2" | "tier3"; video?: boolean };
+
 // Kartu jurnal (judul/ringkasan memakai kamus i18n). `slug` harus sama dengan id di articles.json.
-export const journalCards = [
+export const journalCards: JournalCard[] = [
   { slug: "decisive-light", cat: "philosophy", catKey: "journalPhilosophy", catLabel: "Filosofi", minutes: 5, titleKey: "articleOneTitle", title: "Belajar menunggu cahaya yang tepat", exKey: "articleOneExcerpt", excerpt: "Mengapa melambat dengan satu lensa fix dapat mempertajam kemampuan mengamati dibanding membawa tas penuh peralatan.", img: "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1400&q=84", alt: "Pemandangan pegunungan yang tenang", aria: "Learning to Wait for the Decisive Light", featured: true },
   { slug: "focal-lengths", cat: "gear", catKey: "journalGear", catLabel: "Kamera & Lensa", minutes: 4, titleKey: "articleTwoTitle", title: "Memilih panjang focal untuk bercerita", exKey: "articleTwoExcerpt", excerpt: "Bagaimana perspektif 35mm dan 50mm membentuk kedekatan ruang dalam fotografi dokumenter.", img: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=84", alt: "Kamera dan lensa fotografi", aria: "Choosing Focal Lengths" },
   { slug: "negative-space", cat: "composition", catKey: "journalComposition", catLabel: "Komposisi", minutes: 6, titleKey: "articleThreeTitle", title: "Ruang kosong sebagai jangkar emosi", exKey: "articleThreeExcerpt", excerpt: "Menggunakan bayangan dan garis arsitektur untuk menuntun perhatian menuju subjek.", img: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=84", alt: "Garis dan bayangan arsitektur", aria: "Negative Space" },
+  { slug: "bedah-komposisi-tiga-lapisan", cat: "members", catKey: "journalMembers", catLabel: "Khusus member", minutes: 8, titleKey: "articleFourTitle", title: "Bedah komposisi: tiga lapisan visual pada foto jalanan", exKey: "articleFourExcerpt", excerpt: "Studi kasus penempatan latar depan, subjek, dan latar belakang agar foto datar terasa punya kedalaman.", img: "https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1000&q=84", alt: "Jalan kota pada malam hari", aria: "Composition breakdown", access: "tier2" },
+  { slug: "studi-kasus-cahaya-jendela", cat: "members", catKey: "journalMembers", catLabel: "Khusus member", minutes: 6, titleKey: "articleFiveTitle", title: "Studi kasus: cahaya jendela untuk potret natural", exKey: "articleFiveExcerpt", excerpt: "Satu jendela, satu reflektor, dan tiga posisi subjek yang menghasilkan karakter potret berbeda.", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1000&q=84", alt: "Potret seorang pria", aria: "Window light case study", access: "tier2" },
+  { slug: "video-olah-raw-kontras-tinggi", cat: "video", catKey: "journalVideo", catLabel: "Video", minutes: 18, titleKey: "articleSixTitle", title: "Video: mengolah RAW kontras tinggi tanpa halo", exKey: "articleSixExcerpt", excerpt: "Menyeimbangkan langit terang dan bayangan pekat dengan masking lokal dan tone curve.", img: "https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1000&q=84", alt: "Danau dan pegunungan berkabut", aria: "RAW editing video", access: "tier3", video: true },
+  { slug: "video-zone-focusing-jalanan", cat: "video", catKey: "journalVideo", catLabel: "Video", minutes: 14, titleKey: "articleSevenTitle", title: "Video: zone focusing untuk foto jalanan", exKey: "articleSevenExcerpt", excerpt: "Mengatur jarak fokus di muka agar momen cepat tidak terlewat.", img: "https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1000&q=84", alt: "Garis dan bayangan arsitektur", aria: "Zone focusing video", access: "tier3", video: true },
 ];
 
 export const journalFilters = [
@@ -65,8 +73,10 @@ export const journalFilters = [
   { value: "philosophy", key: "journalPhilosophy", label: "Filosofi" },
   { value: "gear", key: "journalGear", label: "Kamera & Lensa" },
   { value: "composition", key: "journalComposition", label: "Komposisi" },
+  { value: "members", key: "journalMembers", label: "Khusus member" },
+  { value: "video", key: "journalVideo", label: "Video" },
 ];
 
 export const page = {
-  home: { titleId: "Enche Tjin — The Art of Seeing", titleEn: "Enche Tjin — The Art of Seeing" },
+  home: { titleId: "Infofotografi — The Art of Seeing", titleEn: "Infofotografi — The Art of Seeing" },
 };

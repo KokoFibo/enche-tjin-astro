@@ -7,16 +7,22 @@ import Manifesto from "../components/Manifesto.astro";
 import Services from "../components/Services.astro";
 import Books from "../components/Books.astro";
 import Journal from "../components/Journal.astro";
+import MembershipTeaser from "../components/MembershipTeaser.astro";
+import NewsletterBand from "../components/NewsletterBand.astro";
+import AdBanner from "../components/AdBanner.astro";
 import CtaBand from "../components/CtaBand.astro";
 ---
 
-<Layout titleId="Enche Tjin — The Art of Seeing" titleEn="Enche Tjin — The Art of Seeing" preloader>
+<Layout titleId="Infofotografi — The Art of Seeing" titleEn="Infofotografi — The Art of Seeing" preloader>
   <Hero />
   <About />
   <Portfolio preview />
   <Manifesto />
   <Services preview />
+  <AdBanner position="home" />
   <Books preview />
   <Journal preview />
+  <MembershipTeaser />
+  <NewsletterBand source="Beranda" />
   <CtaBand />
 </Layout>

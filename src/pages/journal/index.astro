@@ -1,15 +1,17 @@
 ---
 import Layout from "../../layouts/Layout.astro";
 import Journal from "../../components/Journal.astro";
+import NewsletterBand from "../../components/NewsletterBand.astro";
 import CtaBand from "../../components/CtaBand.astro";
 ---
 
 <Layout
-  titleId="Jurnal — Enche Tjin"
-  titleEn="Journal — Enche Tjin"
+  titleId="Jurnal — Infofotografi"
+  titleEn="Journal — Infofotografi"
   descId="Catatan singkat tentang cahaya, peralatan, komposisi, dan kebiasaan melihat."
   descEn="Short notes on light, equipment, composition, and the habit of observation."
 >
   <Journal />
+  <NewsletterBand source="Jurnal" />
   <CtaBand />
 </Layout>
