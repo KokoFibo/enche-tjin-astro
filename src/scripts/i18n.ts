@@ -4,9 +4,12 @@ import { $, $$ } from "./env";
 export type Lang = "id" | "en";
 type Dict = Record<string, string>;
 
+// Situs hanya berbahasa Indonesia. Teks Inggris di translations.json dan
+// komponen sengaja dibiarkan tidur; ubah ONLY_ID menjadi false untuk mengaktifkannya lagi.
+const ONLY_ID = true;
 let language: Lang = "id";
 try {
-  language = localStorage.getItem("enche_lang") === "en" ? "en" : "id";
+  language = !ONLY_ID && localStorage.getItem("enche_lang") === "en" ? "en" : "id";
 } catch {
   language = "id";
 }
@@ -17,7 +20,7 @@ export const t = (key: string): string =>
   (translations[language] as Dict)[key] || (translations.id as Dict)[key] || key;
 
 export function setLanguage(next: Lang | string) {
-  language = next === "en" ? "en" : "id";
+  language = !ONLY_ID && next === "en" ? "en" : "id";
   const root = document.documentElement;
   root.lang = language;
 
