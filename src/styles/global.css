@@ -2499,7 +2499,7 @@ body.js-ready .reveal {
     gap: 16px;
     padding: 7px 0 9px;
     border-bottom: 1px solid rgba(243, 239, 230, 0.09);
-    font: 400 clamp(26px, 6vw, 34px) / 1.05 var(--serif);
+    font: 400 clamp(20px, 5.4vw, 24px) / 1.1 var(--serif);
     letter-spacing: -0.02em;
     text-transform: none;
   }

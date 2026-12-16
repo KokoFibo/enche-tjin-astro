@@ -359,7 +359,7 @@ input.date { width: 128px; color-scheme: dark; }
   .main-nav.open { opacity: 1; visibility: visible; transform: none; }
   .main-nav a {
     width: min(100%, 420px); align-items: center; gap: 16px; padding: 7px 0 9px;
-    border-bottom: 1px solid rgba(243, 239, 230, 0.09); font: 400 34px / 1.05 var(--serif); letter-spacing: -0.02em; text-transform: none;
+    border-bottom: 1px solid rgba(243, 239, 230, 0.09); font: 400 26px / 1.1 var(--serif); letter-spacing: -0.02em; text-transform: none;
   }
   .main-nav a span { width: 24px; font: 500 12px var(--sans); letter-spacing: 0.1em; }
   .main-nav a::after { display: none; }
@@ -382,4 +382,20 @@ input.date { width: 128px; color-scheme: dark; }
   .brand small { display: none; }
   .header-actions { gap: 10px; }
   .header-member { padding: 7px 9px; }
+}
+
+/* ---------- Menu mobile: tetap penuh layar saat halaman sudah di-scroll ----------
+   Efek blur pada header yang sudah ter-scroll membuat menu "fixed" di dalamnya
+   mengikuti tinggi header, sehingga menu menyusut dan terlihat hilang.
+   Selama menu terbuka, efek itu dimatikan dan halaman di belakangnya dikunci. */
+body.menu-open .site-header,
+body.menu-open .site-header.scrolled {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+html:has(body.menu-open) { overflow: hidden; }
+.main-nav { overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+@media (max-width: 1320px) {
+  .main-nav { height: 100dvh; }
+  .main-nav a { padding-top: 11px; padding-bottom: 11px; }
 }

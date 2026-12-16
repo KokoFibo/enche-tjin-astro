@@ -25,6 +25,9 @@ function setMenu(open: boolean) {
   menuToggle?.setAttribute("aria-expanded", String(open));
   menuToggle?.setAttribute("aria-label", open ? t("closeMenu") : t("openMenu"));
   document.body.classList.toggle("menu-open", open);
+  // Lenis (smooth scroll) menangani wheel sendiri dan menembus overflow:hidden, jadi dihentikan selama menu terbuka.
+  const lenis = (window as any).__lenis;
+  if (lenis) open ? lenis.stop() : lenis.start();
   const main = $("main");
   const footer = $(".site-footer");
   if (main) main.inert = open;
@@ -174,6 +177,9 @@ function finishLoading() {
   });
 
   const lenis = new Lenis({ duration: 1.05, smoothWheel: true, wheelMultiplier: 0.9 });
+  (window as any).__lenis = lenis;
+  // Jika menu sudah terbuka saat Lenis aktif, jangan biarkan halaman bergulir.
+  if (document.body.classList.contains("menu-open") || document.body.classList.contains("dialog-open")) lenis.stop();
   lenis.on("scroll", ScrollTrigger.update);
   const raf = (time: number) => {
     lenis.raf(time);
